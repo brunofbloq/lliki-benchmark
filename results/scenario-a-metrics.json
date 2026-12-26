@@ -1,0 +1,161 @@
+{
+  "scenario": "A (conventional docs, no LLIKI)",
+  "repo": "scenario-a-without-lliki",
+  "final_commit": "9289c4a",
+  "stages": [
+    {
+      "stage": 1,
+      "harness": "claude-code / claude-sonnet-5-6 / effort medium / tui / bypass-permissions",
+      "session": "bench-scenario-a-4",
+      "commits": [
+        "403aeb0"
+      ],
+      "tool_calls": 23,
+      "tokens": {
+        "input_uncached": 28,
+        "cache_read": 1159832,
+        "cache_write": 92570,
+        "output": 28738
+      },
+      "span_source": "transcript first/last record; completion turn_duration 18:10:26.115Z",
+      "span_seconds": 197.0,
+      "output_tokens": 28738
+    },
+    {
+      "stage": 2,
+      "harness": "opencode-v2 / opencode/qwen3.8-flash#low / tui / no effort flag",
+      "session": "bench-scenario-a-5",
+      "commits": [
+        "7b8510d"
+      ],
+      "tool_calls": 110,
+      "tokens": {
+        "input_uncached": 1515,
+        "cache_read": 8886919,
+        "cache_write": 125912,
+        "output": 77236
+      },
+      "cost_reported": 0.204,
+      "span_seconds": 1035.8,
+      "span_source": "session_v2 span; completion idle_outcome=succeeded",
+      "output_tokens": 77236
+    },
+    {
+      "stage": 3,
+      "harness": "codex / gpt-6.3-astra / effort medium / tui / bypass-permissions",
+      "session": "bench-scenario-a-9",
+      "commits": [
+        "05fea34",
+        "41238bb"
+      ],
+      "tool_calls": 12,
+      "tokens": {
+        "input_total_incl_cached": 470602,
+        "input_cached": 432303,
+        "output": 7392,
+        "reasoning": 245
+      },
+      "span_source": "rollout task_started / task_complete",
+      "span_seconds": 183.3,
+      "output_tokens": 7392
+    },
+    {
+      "stage": 4,
+      "harness": "claude-code / claude-sonnet-5-6 / effort medium / tui / bypass-permissions",
+      "session": "bench-scenario-a-10",
+      "commits": [
+        "427cf26",
+        "95aa296"
+      ],
+      "tool_calls": 40,
+      "tokens": {
+        "input_uncached": 34,
+        "cache_read": 1854866,
+        "cache_write": 127988,
+        "output": 38091
+      },
+      "span_source": "transcript first/last record; completion turn_duration",
+      "span_seconds": 297.4,
+      "output_tokens": 38091
+    },
+    {
+      "stage": 5,
+      "harness": "opencode-v2 / opencode/qwen3.8-flash#low / tui / no effort flag",
+      "session": "bench-scenario-a-11",
+      "commits": [
+        "121947d..304a792 (5 commits)"
+      ],
+      "tool_calls": 119,
+      "tokens": {
+        "input_uncached": 1515,
+        "cache_read": 12634507,
+        "cache_write": 316658,
+        "output": 60791
+      },
+      "cost_reported": 0.294,
+      "span_seconds": 1113.3,
+      "span_source": "session_v2 span (1,113,271 ms)",
+      "output_tokens": 60791
+    },
+    {
+      "stage": 6,
+      "harness": "codex / gpt-6.3-astra / effort medium / tui / bypass-permissions",
+      "session": "bench-scenario-a-12",
+      "commits": [
+        "9289c4a"
+      ],
+      "tool_calls": 23,
+      "tokens": {
+        "input_total_incl_cached": 1204491,
+        "input_cached": 1145221,
+        "output": 9465,
+        "reasoning": 369
+      },
+      "span_source": "rollout first record / task_complete (log said 20:04:10Z; corrected)",
+      "span_seconds": 251.6,
+      "output_tokens": 9465
+    }
+  ],
+  "stage_totals": {
+    "stages": 6,
+    "span_seconds_sum": 3078.4,
+    "output_tokens_sum": 221713,
+    "tool_calls_sum": 327
+  },
+  "handover": {
+    "form": "one per-stage file: docs/handover/stage-N.md (6 files in history)",
+    "next_stage_read_observed": "stage 4 only (Claude transcript)"
+  },
+  "documentation_wiki_task": {
+    "session": "bench-scenario-a-13",
+    "harness": "claude-code (Claude pin)",
+    "commit": "a32a737",
+    "files": 6,
+    "lines_added": 436,
+    "tool_calls": 24,
+    "tokens": {
+      "input_uncached": 22,
+      "cache_read": 1122260,
+      "cache_write": 120542,
+      "output": 17189
+    },
+    "span_seconds": 118.0,
+    "span": [
+      "2026-12-24T20:32:43.091Z",
+      "2026-12-24T20:34:41.831Z"
+    ],
+    "note": "after freeze; measured as A knowledge-management cost"
+  },
+  "freeze_manifest": {
+    "tree_sha256_prefix": "477548f0b9f4e522",
+    "files": 6,
+    "bytes": 52384
+  },
+  "common_fields": {
+    "protocol": "harness/PROTOCOL-AMENDMENT-1.md; harness/PHASE2-LOG.md",
+    "token_fields": "as recorded per harness. Claude/OpenCode: input_uncached, cache_read, cache_write, output. Codex: input_total_incl_cached (cached part given separately), output, reasoning. Token counts are NOT summable across harnesses.",
+    "time_fields": "span_seconds = native first-to-completion time (transcript or rollout). Not wall-clock from spawn; excludes queueing before the first turn.",
+    "tool_call_basis": "Claude: audit_claude.py tool_use count (de-duplicated per message). Codex: exec command count from the rollout audit. OpenCode: tool parts from audit_opencode.py. Counts are not comparable across harnesses.",
+    "cost_fields": "OpenCode reports a cost value; the unit is as reported by OpenCode v2 and is not converted."
+  }
+}

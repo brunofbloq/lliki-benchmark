@@ -1,0 +1,11 @@
+{
+  "session": {
+    "id": "bench-scenario-a-10",
+    "url": "https://orchestrator.inc/open/session/bench-scenario-a/bench-scenario-a-10?host=h_a7ab53c5-4fb0-400a-9db1-f6673b38874f",
+    "status": "idle",
+    "displayName": "A stage 4: Stage 4 of 6: search implementation.",
+    "provisionState": "ready"
+  },
+  "promptBytes": 1991,
+  "systemPromptBytes": 12358
+}

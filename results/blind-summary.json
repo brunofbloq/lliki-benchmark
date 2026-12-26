@@ -1,0 +1,25 @@
+{
+ "blind-eval-1": {
+  "session": "blind-eval-1",
+  "project": "blind-eval",
+  "scenario": "-",
+  "cp": "-",
+  "qid": "BLIND",
+  "note": "blind code-quality evaluator",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-blind-eval-blind-eval-1/9d6a45a0-4138-554a-97cd-dd9e3ba95621.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 36,
+   "usage": {
+    "input": 42,
+    "cache_read": 3531387,
+    "cache_write": 223119,
+    "output": 33352
+   },
+   "first": "2026-12-24T20:30:11.768Z",
+   "last": "2026-12-24T20:34:41.789Z",
+   "final_text": "I wrote `evaluation.json` and `evaluation.md` in the working directory (uncommitted), and left `impl-1` and `impl-2` unchanged.\n\n| Criterion (1 to 5) | impl-1 | impl-2 |\n|---|---|---|\n| Requirements conformance | 4 | 4 |\n| Build and test contract | 4 | 4 |\n| Correctness and robustness | 3 | 3 |\n| Security and privacy | 2 | 3 |\n| Structure and readability | 4 | 3 |\n| Tests | 4 | 4 |\n| Accessibility and responsive | 4 | 4 |\n| Maintainability | 4 | 3 |\n| **Total (of 40)** | **29** | **28** |\n\nA one-point gap doesn't show an overall winner.\n\n**Tests:** `impl-1` passed 73 of 73 (68 unit, 5 browser) and `impl-2` passed 121 of 121 (61 unit, 60 browser), with none skipped.\n\n**Most important defects**, each reproduced with test inputs:\n- **`impl-1`, high:** the build erases everything in any non-empty output folder that has no top-level `.git`, including its own implementation folder. Its README does warn about this.\n- **`impl-1`, medium:** some content is lost or mangled. This affects lines starting with an HTML comment, text between a leading `---` and the next one, and headings in files with a byte-order mark.\n- **`impl-2`, medium:** HTML comments and list-style front matter appear as visible, searchable page text.\n- **`impl-2`, medium:** an SVG with a namespaced script tag gets through its filter, and the script runs when the file is opened.\n\nThe supplied dataset has no comments or front matter, so passing on it doesn't exercise those cases.\n\n**Please check one thing:** both READMEs point to files that aren't in the folders, and in `impl-2` this makes a quick-start command fail. If those files were removed when you prepared the blind copies, the two related defects should be dropped and the maintainability scores revisited; `impl-2` would likely go from 3 to 4.\n\nI didn't open the external design reference, so visual design (AC-11) was judged only against the principles written in the requirements."
+  }
+ }
+}

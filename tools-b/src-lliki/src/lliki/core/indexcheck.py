@@ -1,0 +1,117 @@
+"""Read-only index validation (``lliki index --check``, LLIKI-072 / F11).
+
+Never creates, modifies or locks a file. Reports missing or stale generated
+indexes and broken knowledge links; the caller maps the result to an exit code.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional
+
+from . import frontmatter
+from .indexing import refresh_indexes
+from .knowledge import iter_markdown
+from .links import WIKI_LINK, resolve_wiki_link, visible_text
+
+SCHEMA_VERSION = 1
+
+BROKEN_LINK_HINT = "Fix or remove the broken wiki link, or restore the target document."
+
+
+def index_folder_command(relative_index_path: str) -> str:
+    """Suggested ``lliki index <folder>`` command for a generated index path."""
+    parent = Path(relative_index_path).parent.as_posix()
+    if parent.startswith("wiki/"):
+        return f"lliki index {parent[len('wiki/'):]}"
+    return "lliki index"
+
+
+def missing_index_hint(path: str) -> Dict[str, object]:
+    command = index_folder_command(path)
+    return {
+        "code": "missing-index",
+        "path": path,
+        "hint": f"Run `{command}` to create the missing folder index.",
+        "fix_command": command,
+    }
+
+
+def stale_index_hint(path: str) -> Dict[str, object]:
+    command = index_folder_command(path)
+    return {
+        "code": "stale-index",
+        "path": path,
+        "hint": f"Run `{command}` to refresh the stale folder index.",
+        "fix_command": command,
+    }
+
+
+def broken_link_hint(source: str) -> Dict[str, object]:
+    return {"code": "broken-link", "path": source, "hint": BROKEN_LINK_HINT}
+
+
+def build_hints(created: List[str], refreshed: List[str], broken: List[Dict[str, str]]) -> List[Dict[str, object]]:
+    """Stable actionable hints for missing or stale indexes and broken links."""
+    return (
+        [missing_index_hint(path) for path in created]
+        + [stale_index_hint(path) for path in refreshed]
+        + [broken_link_hint(item["source"]) for item in broken]
+    )
+
+
+def _selected(wiki: Path, path: Path, folders: Optional[List[str]]) -> bool:
+    if not folders:
+        return True
+    for name in folders:
+        if name in {".", "wiki", "wiki-index"}:
+            return True
+        if (wiki / name) == path.parent or (wiki / name) in path.parents:
+            return True
+    return False
+
+
+def broken_links(root: Path, folders: Optional[List[str]] = None) -> tuple:
+    """``(broken, skipped)``: unresolved wiki links in non-private documents."""
+    wiki = root / "wiki"
+    broken: List[Dict[str, str]] = []
+    skipped: List[str] = []
+    for path, _scope in iter_markdown(root):
+        if not _selected(wiki, path, folders):
+            continue
+        relative = path.relative_to(root).as_posix()
+        try:
+            text = path.read_bytes().decode("utf-8")
+        except (UnicodeDecodeError, OSError):
+            skipped.append(relative)
+            continue
+        if frontmatter.scalar(frontmatter.parse(text.lstrip("\ufeff")), "private").strip().lower() in {"true", "yes", "1"}:
+            continue  # private documents are local only; their links are not part of shared knowledge
+        seen = set()
+        for match in WIKI_LINK.finditer(visible_text(text)):
+            target = match.group(1)
+            if target in seen:
+                continue
+            seen.add(target)
+            if not resolve_wiki_link(root, path, target):
+                broken.append({"source": relative, "target": target.strip()})
+    return broken, skipped
+
+
+def check_indexes(root: Path, folders: Optional[Iterable[str]] = None) -> Dict[str, object]:
+    """Stable result mapping (schema_version 1); ``ok`` false means exit code 1."""
+    selected = list(folders) if folders else None
+    result = refresh_indexes(root, selected, dry_run=True)  # dry run: renders and compares, writes nothing
+    stale = result["created"] + result["refreshed"]
+    broken, skipped = broken_links(root, selected)
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "ok": not stale and not result["warnings"] and not broken,
+        "created": result["created"],
+        "refreshed": result["refreshed"],
+        "unchanged": result["unchanged"],
+        "stale": stale,
+        "broken_links": broken,
+        "skipped": skipped,
+        "warnings": result["warnings"],
+        "hints": build_hints(result["created"], result["refreshed"], broken),
+    }

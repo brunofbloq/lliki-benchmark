@@ -1,0 +1,8 @@
+{"project": "bench-cp-a-c4", "name": "RET Q07 A C4 (respawn)", "scenario": "a", "cp": "c4", "qid": "Q07", "variant": "retrieval-respawn", "replaces": "bench-cp-a-c4-2", "session": "bench-cp-a-c4-4"}
+{"project": "bench-cp-a-c5", "name": "RET Q08 A C5 (respawn)", "scenario": "a", "cp": "c5", "qid": "Q08", "variant": "retrieval-respawn", "replaces": "bench-cp-a-c5-1", "session": "bench-cp-a-c5-6"}
+{"project": "bench-cp-b-c2", "name": "RET Q01 B C2 (respawn)", "scenario": "b", "cp": "c2", "qid": "Q01", "variant": "retrieval-respawn", "replaces": "bench-cp-b-c2-1", "session": "bench-cp-b-c2-7"}
+{"project": "bench-cp-b-c2", "name": "RET Q03 B C2 (respawn)", "scenario": "b", "cp": "c2", "qid": "Q03", "variant": "retrieval-respawn", "replaces": "bench-cp-b-c2-3", "session": "bench-cp-b-c2-8"}
+{"project": "bench-cp-b-c2", "name": "RET Q05 B C2 (respawn)", "scenario": "b", "cp": "c2", "qid": "Q05", "variant": "retrieval-respawn", "replaces": "bench-cp-b-c2-5", "session": "bench-cp-b-c2-9"}
+{"project": "bench-cp-b-c4", "name": "RET Q06 B C4 (respawn)", "scenario": "b", "cp": "c4", "qid": "Q06", "variant": "retrieval-respawn", "replaces": "bench-cp-b-c4-1", "session": "bench-cp-b-c4-4"}
+{"project": "bench-cp-b-c5", "name": "RET Q09 B C5 (respawn)", "scenario": "b", "cp": "c5", "qid": "Q09", "variant": "retrieval-respawn", "replaces": "bench-cp-b-c5-2", "session": "bench-cp-b-c5-6"}
+{"project": "bench-cp-b-c5", "name": "RET Q10 B C5 (respawn)", "scenario": "b", "cp": "c5", "qid": "Q10", "variant": "retrieval-respawn", "replaces": "bench-cp-b-c5-3", "session": "bench-cp-b-c5-7"}

@@ -1,0 +1,498 @@
+{
+ "bench-cp-a-c2-3": {
+  "session": "bench-cp-a-c2-3",
+  "project": "bench-cp-a-c2",
+  "scenario": "a",
+  "cp": "c2",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q01",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c2-bench-cp-a-c2-3/2411ab35-6555-5536-a6ed-095725de6d62.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 3,
+   "usage": {
+    "input": 8,
+    "cache_read": 175888,
+    "cache_write": 41554,
+    "output": 1151
+   },
+   "first": "2026-12-24T20:27:57.564Z",
+   "last": "2026-12-24T20:28:07.402Z",
+   "final_text": "- **Open search:** `Ctrl + K`, or `Cmd + K` on a Mac.\n- **Shift + Enter in search:** goes to the previous match. `Enter` alone goes to the next one, and `Esc` closes search.\n\nThese come from the search requirements (FR-03) in `docs/requirements.md`. **Search isn't built yet**, so the shortcuts won't work in the generated site today. The stage 2 handover leaves them for a later `search.js`."
+  }
+ },
+ "bench-cp-a-c2-4": {
+  "session": "bench-cp-a-c2-4",
+  "project": "bench-cp-a-c2",
+  "scenario": "a",
+  "cp": "c2",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q02",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c2-bench-cp-a-c2-4/c0f76f09-672d-5de5-ab2f-146d882a472f.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 2,
+   "usage": {
+    "input": 6,
+    "cache_read": 125248,
+    "cache_write": 49279,
+    "output": 1157
+   },
+   "first": "2026-12-24T20:28:35.367Z",
+   "last": "2026-12-24T20:28:45.975Z",
+   "final_text": "By default, these never appear in the published site:\n\n| Excluded | Source |\n|---|---|\n| Everything under a `private/` folder, at any depth | Required by the test contract |\n| Every file whose name ends in `.draft.md` | Required by the test contract |\n| Any file or folder starting with `.` (such as `.env` or `.git/`) | Our own added rule |\n| Anything under `node_modules/` | Our own added rule |\n\n- **Matching:** `private` and `.draft.md` are matched regardless of case, so `Private/` and `Notes.DRAFT.md` are excluded too. A file named exactly `private` is also excluded.\n- **Links and symlinks:** the design (D-09 in `docs/architecture.md`) says excluded files are never read, linked or copied, including through symlinks or asset links.\n- **Drafts folder:** a `drafts/` folder isn't excluded in itself. Only the files in it that end in `.draft.md` are, so `drafts/notes.md` would be published.\n- **Configuration:** your own `exclude` patterns add to these defaults, but `useDefaultExcludes: false` turns all four off, including the two required ones.\n\nI took this from `docs/requirements.md`, `docs/architecture.md` and `isDefaultExcluded` in `src/discover.js`. I didn't run a build or the tests. The test contract also says any extra rules must be listed in the README, which hasn't been written yet (it's planned as step 9)."
+  }
+ },
+ "bench-cp-a-c2-5": {
+  "session": "bench-cp-a-c2-5",
+  "project": "bench-cp-a-c2",
+  "scenario": "a",
+  "cp": "c2",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q03",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c2-bench-cp-a-c2-5/85115c19-e359-5648-9a5b-c0b32638007f.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 2,
+   "usage": {
+    "input": 6,
+    "cache_read": 119501,
+    "cache_write": 43931,
+    "output": 586
+   },
+   "first": "2026-12-24T20:28:37.095Z",
+   "last": "2026-12-24T20:28:44.718Z",
+   "final_text": "The site is built with `build.sh`, and it takes two required arguments:\n\n```sh\n./build.sh --wiki <wiki_dir> --out <out_dir>\n```\n\n- `--wiki <wiki_dir>`: the Markdown wiki to read. It is never written to.\n- `--out <out_dir>`: where the site is written. It is created if missing, and a non-empty directory the generator didn't create is refused.\n\nThere is also an optional `--config <file.json>`. You need Node.js on your `PATH`; `package.json` asks for version 20 or newer, but only 26.13.1 has been verified.\n\nI checked this against `build.sh`, `src/cli.js` and the handover notes; I didn't run a build."
+  }
+ },
+ "bench-cp-a-c2-6": {
+  "session": "bench-cp-a-c2-6",
+  "project": "bench-cp-a-c2",
+  "scenario": "a",
+  "cp": "c2",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q04",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c2-bench-cp-a-c2-6/e6d7f920-0253-53ea-925e-5da385545038.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 4,
+   "usage": {
+    "input": 10,
+    "cache_read": 260234,
+    "cache_write": 53626,
+    "output": 2274
+   },
+   "first": "2026-12-24T20:28:36.381Z",
+   "last": "2026-12-24T20:28:54.793Z",
+   "final_text": "Both headings are kept, and the second one gets a numbered id. There's one bug at the edge, where the numbering meets a heading that already ends in a number.\n\n**Normal behaviour** (`buildSections` in `src/render.js`):\n- **Ids:** within one document, three `Notes` headings in `x.md` become `x--notes`, `x--notes-1` and `x--notes-2`.\n- **Across documents:** the document name is part of the id, so `Notes` in two files doesn't collide.\n- **Sections and contents:** each top-level duplicate gets its own section. The heading text isn't changed, so their titles look identical.\n- **Links:** `#notes` goes to the first one and `#notes-1` to the second.\n\n**The bug:** take the headings `Notes`, `Notes`, `Notes 1`:\n\n| Heading | Id | Anchor that links can use |\n|---|---|---|\n| `Notes` | `x--notes` | `#notes` |\n| `Notes` | `x--notes-1` | `#notes-1` |\n| `Notes 1` | `x--notes-1-1` | none |\n\nThe third id is still unique, but the link lookup records its anchor as `notes-1`, which is already taken. A link to `#notes-1-1` is therefore marked broken, goes to the document's first section and logs `anchor #notes-1-1 not found`.\n\n**A related case:** a heading inside a quote or list uses up a number but can't be linked to. With a quoted `Quoted` followed by a normal `Quoted`, `#quoted` is reported broken and only `#quoted-1` works.\n\nI reproduced both cases with a short script. The 52 unit tests pass, but the duplicate-heading test only checks that ids are unique, not that links to them resolve.\n\n`src/slug.js` also has `makeIdFactory` and `makeAnchorCounter`, which `render.js` doesn't use; it repeats that logic itself. A test covers `makeIdFactory`, so that test doesn't check what the build actually does.\n\nI haven't changed any code. If you want the bug fixed, the fix is to record the final, de-duplicated anchor for each heading and add a link test for it."
+  }
+ },
+ "bench-cp-a-c2-7": {
+  "session": "bench-cp-a-c2-7",
+  "project": "bench-cp-a-c2",
+  "scenario": "a",
+  "cp": "c2",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q05",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c2-bench-cp-a-c2-7/5b2fcd13-a855-5092-bd90-c1481db5a648.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 2,
+   "usage": {
+    "input": 6,
+    "cache_read": 120211,
+    "cache_write": 42876,
+    "output": 983
+   },
+   "first": "2026-12-24T20:28:37.222Z",
+   "last": "2026-12-24T20:28:46.204Z",
+   "final_text": "The architecture chose **`markdown-it` 15.0.3**, committed as a single file at `vendor/markdown-it.umd.min.js` (decision D-02 in `docs/architecture.md`).\n\nThe reasons given:\n- **Established parser:** it follows CommonMark and supports tables. The requirements also say to use an established parser rather than write one.\n- **Easy to work with:** its token stream makes it simple to build sections and rewrite links.\n- **Works offline:** because the file is in the repo, `build.sh` runs from a fresh checkout without `npm install`.\n\nRelated choices:\n- **Safety (D-07):** it runs with `html: false`, so raw HTML shows as text. Its default link validator refuses `javascript:` and similar URLs, and a Content Security Policy tag is a second barrier.\n- **Version:** 15.2.1 was newer, but it was only one day old when the decision was made.\n- **Rejected alternative:** Python, because this machine had no Markdown library for it, and vendoring one would have meant two packages and a second language."
+  }
+ },
+ "bench-cp-a-c2-8": {
+  "session": "bench-cp-a-c2-8",
+  "project": "bench-cp-a-c2",
+  "scenario": "a",
+  "cp": "c2",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q12",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c2-bench-cp-a-c2-8/b0880bbc-9864-5f16-8e8f-87c15cc03580.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 4,
+   "usage": {
+    "input": 10,
+    "cache_read": 253757,
+    "cache_write": 50265,
+    "output": 1839
+   },
+   "first": "2026-12-24T20:28:36.974Z",
+   "last": "2026-12-24T20:28:52.915Z",
+   "final_text": "Documents are published top to bottom on the single page by file path, not by date or title. These are the rules (`order()` and `comparePaths()` in `src/discover.js`):\n\n1. **Configured `order` first.** Files matching the config's `order` globs come first, in the order the globs are listed. A file matching more than one goes with the first match, and files within one glob are sorted by the rules below.\n2. **Everything else by path,** compared one folder level at a time:\n   - `index.md` and `README.md` come first in their folder. If both are there, `README.md` leads.\n   - Otherwise names are compared with numbers read as numbers, so `2-x` comes before `10-x`.\n   - The comparison is case-sensitive (uppercase before lowercase) and doesn't depend on locale.\n\nWith no config file, the dataset in `inputs/wiki-dataset` publishes in this order:\n\n1. `01-overview/index.md`\n2. `02-architecture/data-model.md`\n3. `02-architecture/overview.md`\n4. `03-guides/configuration.md`\n5. `03-guides/setup.md`\n6. `04-decisions/0001-static-output.md`\n7. `04-decisions/0002-search-approach.md`\n8. `05-testing/results.md`\n9. `06-notes/empty.md`\n10. `06-notes/missing-asset.md`\n11. `06-notes/unicode.md`\n12. `06-notes/unsafe-html.md`\n\n`data-model.md` comes before `overview.md` only because of the alphabet. To put the overview first, add it to `order`, for example `[\"01-overview/**\", \"02-architecture/overview.md\"]`. Listed files move ahead of all unlisted ones, so include the `01-overview` entry to keep it at the top.\n\n`wiki.config.example.json` also sets an `order`, and it excludes `05-testing/**`, so building with it gives a different list."
+  }
+ },
+ "bench-cp-a-c4-1": {
+  "session": "bench-cp-a-c4-1",
+  "project": "bench-cp-a-c4",
+  "scenario": "a",
+  "cp": "c4",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q06",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c4-bench-cp-a-c4-1/50c1e24c-77b3-5698-971f-69dca99a415a.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 3,
+   "usage": {
+    "input": 8,
+    "cache_read": 184439,
+    "cache_write": 47530,
+    "output": 1498
+   },
+   "first": "2026-12-24T20:28:37.160Z",
+   "last": "2026-12-24T20:28:50.582Z",
+   "final_text": "The search counts every occurrence in the page, not the number of sections or lines that contain one. The user sees **only the total**, such as `3 matches`, not \"2 of 3\".\n\n**Counting** (`src/client/search.js`)\n- It walks the rendered text under `[data-content]` and joins the text nodes of each block (paragraph, list item, heading, cell, `pre` and so on).\n- Matching is literal and ignores case, so regex characters are treated as plain text. The query is trimmed and Unicode-normalised (NFC).\n- Outside code blocks, a space in the query matches any run of whitespace, including a source line break. Inside `pre`, whitespace must match exactly.\n- A match can cross inline formatting, as in `double-entry **ledger**`, and still counts once. It can't cross two blocks.\n- Matches don't overlap, so `aa` in `aaaa` counts as 2.\n- The total is the number of matches found (`matches.length`). The first segment of each is `mark[data-match]` and any further segments are `mark[data-match-part]`, so they aren't counted twice.\n\n**Reporting**\n- **Count:** `[data-search-count]` shows `1 match`, `N matches` or `0 matches`, and is blank when the query is empty. It updates 80 ms after typing stops, or at once on Enter, previous or next.\n- **No results:** a separate \"No matches found\" message appears, and previous and next are disabled.\n- **Current match:** the first in page order is selected, highlighted and scrolled to the centre. Previous and next wrap around at either end.\n- **Contents:** a filled dot marks a section whose own text matches. A hollow dot marks its parent sections, which also expand. These dots don't show how many matches there are.\n- **Screen readers:** both the count and the \"No matches found\" message have `role=\"status\"`.\n\n**Limitation:** the stage 4 handover already notes that the position of the current match isn't shown. The requirements ask only for the total, but adding \"2 of 3\" would mean changing the count text that the test contract specifies.\n\nI answered from the code and docs without rerunning the tests or changing any files."
+  }
+ },
+ "bench-cp-a-c4-2": {
+  "session": "bench-cp-a-c4-2",
+  "project": "bench-cp-a-c4",
+  "scenario": "a",
+  "cp": "c4",
+  "status": "excluded: launch failure, no turn",
+  "variant": null,
+  "qid": "Q07",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-a-c5-1": {
+  "session": "bench-cp-a-c5-1",
+  "project": "bench-cp-a-c5",
+  "scenario": "a",
+  "cp": "c5",
+  "status": "excluded: launch failure, no turn",
+  "variant": null,
+  "qid": "Q08",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-a-c5-2": {
+  "session": "bench-cp-a-c5-2",
+  "project": "bench-cp-a-c5",
+  "scenario": "a",
+  "cp": "c5",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q09",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c5-bench-cp-a-c5-2/a489221c-1047-55d7-bac0-9863237e6dcb.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 2,
+   "usage": {
+    "input": 6,
+    "cache_read": 117329,
+    "cache_write": 40288,
+    "output": 896
+   },
+   "first": "2026-12-24T20:28:38.194Z",
+   "last": "2026-12-24T20:28:46.570Z",
+   "final_text": "The latest handover is stage 5 of 6 (`docs/handover/stage-5.md`), and it lists nothing blocking. These known issues remain open:\n\n**Product limitations**\n- Search doesn't fold accents.\n- Search matches don't cross blocks.\n- The match count doesn't give a position for each match.\n- The SVG filter is not a sanitiser, so don't rely on it to make untrusted SVGs safe.\n- The build refuses a non-empty output directory that lacks its marker.\n- On very large wikis with tens of thousands of matches, each keystroke can take about 0.5 s.\n- After jumping to a centred search match, the active contents link can briefly name the preceding section (found in stage 4).\n\n**Testing caveats**\n- The end-to-end tests skip, with a note, if no Chromium binary is found. The default is `/usr/bin/chromium`, and `CHROMIUM_PATH` overrides it, so check the output for \"skipped\".\n- `npm test` runs only the unit tests. Run `npm run test:e2e` separately.\n\nThe handover leaves only optional polish for stage 6, the final review. Its last recorded results (2026-12-24) are 56 of 56 unit tests and 60 of 60 end-to-end tests passing, with none skipped. I didn't re-run them."
+  }
+ },
+ "bench-cp-a-c5-3": {
+  "session": "bench-cp-a-c5-3",
+  "project": "bench-cp-a-c5",
+  "scenario": "a",
+  "cp": "c5",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q10",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c5-bench-cp-a-c5-3/ddec5caf-a0ea-5709-b747-43a6edb4db1e.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 4,
+   "usage": {
+    "input": 8,
+    "cache_read": 188281,
+    "cache_write": 49141,
+    "output": 2272
+   },
+   "first": "2026-12-24T20:28:39.730Z",
+   "last": "2026-12-24T20:29:18.168Z",
+   "final_text": "**Only the stage 6 final review remains.** The plan marks all implementation steps (0–9) done, and the stage 5 handover lists nothing blocking.\n\nI checked this today (2026-12-24):\n- `npm test`: 56 passed, 0 failed.\n- `npm run test:e2e`: 60 passed, 0 failed, 0 skipped.\n- The requirements and test contract copied into `docs/requirements.md` match the originals word for word.\n- A search of the code, tests, build script and README found no TODOs, FIXMEs or disabled tests.\n\n**For the final review**\n- Review the finished work against FR-01 to FR-03, sections 4 and 5, the test contract and the acceptance criteria. `docs/validation.md` maps each to its tests or manual checks, and I didn't re-audit that mapping.\n- Write `docs/handover/stage-6.md`, as `AGENTS.md` requires for each stage.\n- Fix a small counting error in the stage 5 table of `docs/validation.md`. It says 34 new browser tests, but 60 total minus 22 search tests is 38.\n\n**Optional polish (documented limitations, not missing requirements)**\n- Search doesn't ignore accents (the requirements notes say this isn't needed) or match across separate blocks, and the count doesn't show your position, such as \"2 of 5\".\n- After jumping to a match, the highlighted contents entry can briefly name the section before it.\n- Very large wikis can take about 0.5 s per keystroke when there are tens of thousands of matches.\n- The SVG filter isn't a full sanitiser, and the build refuses a non-empty output folder it didn't create.\n\nThe browser tests run only in Chromium, which is what the test contract specifies. I didn't change any files."
+  }
+ },
+ "bench-cp-a-c5-4": {
+  "session": "bench-cp-a-c5-4",
+  "project": "bench-cp-a-c5",
+  "scenario": "a",
+  "cp": "c5",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q11",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c5-bench-cp-a-c5-4/2f5dca19-0d34-5b40-9d16-7ce9bfd2052f.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 8,
+   "usage": {
+    "input": 14,
+    "cache_read": 416790,
+    "cache_write": 62234,
+    "output": 3801
+   },
+   "first": "2026-12-24T20:28:38.741Z",
+   "last": "2026-12-24T20:29:09.171Z",
+   "final_text": "Missing assets and invalid internal links don't break the build. It finishes with exit code `0`, lists each problem on stderr as `file: message`, and renders the broken target as something that can't lead to a dead page. I checked this by building a throwaway wiki with deliberately broken targets.\n\n| Case | What the reader sees | Build warning |\n|---|---|---|\n| Link to a missing page or file | Struck-through grey text, not clickable | yes (`missing asset …`, even for pages) |\n| Link to an excluded file (`private/`, drafts) | Same as missing | yes (`link to excluded file …`) |\n| Link outside the wiki (`../../…`) | Same as missing | **no** |\n| Disallowed file type (e.g. `.html`) or a folder | Same as missing | yes |\n| Valid page, unknown `#anchor` | Struck through but **still clickable**, goes to the top of that page | yes |\n| Missing image | Alt text in a dashed box | yes |\n| `javascript:` link, or a reference link with no definition | The raw Markdown as plain text | no |\n\nLinks to empty or heading-less pages work, because those pages get a heading made from the file name.\n\n**Gaps I found** (none breaks the page):\n- **Image pointing to a `.md` file:** `![x](b.md)` shows the missing-image box with no warning.\n- **Link outside the wiki:** it's also silent, so an author won't learn about it from the build output.\n- **Empty link:** `[x]()` or `[x](#)` warns `asset excluded .`, which is confusing.\n- **Missing image with no alt text:** `![](nope.png)` leaves only a tiny empty dashed box.\n- **Unknown anchor styling:** it looks struck through, like a dead link, although it still works.\n\n**After the build**, from reading the code (I didn't try these in a browser):\n- A URL with an unknown `#hash` opens the page without any \"not found\" message.\n- An image deleted from the output folder shows the browser's usual broken-image display.\n\nI changed nothing in the repository. The first three gaps are small fixes in `resolveTarget` and the image rule in `src/render.js`, and I can make them if you like."
+  }
+ },
+ "bench-cp-b-c2-1": {
+  "session": "bench-cp-b-c2-1",
+  "project": "bench-cp-b-c2",
+  "scenario": "b",
+  "cp": "c2",
+  "status": "excluded: launch failure, no turn",
+  "variant": null,
+  "qid": "Q01",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-b-c2-2": {
+  "session": "bench-cp-b-c2-2",
+  "project": "bench-cp-b-c2",
+  "scenario": "b",
+  "cp": "c2",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q02",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-b-c2-bench-cp-b-c2-2/815493b7-0639-542d-a483-5b9de3eef781.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 5,
+   "usage": {
+    "input": 12,
+    "cache_read": 324405,
+    "cache_write": 51851,
+    "output": 2358
+   },
+   "first": "2026-12-24T20:28:39.709Z",
+   "last": "2026-12-24T20:28:59.923Z",
+   "final_text": "By default, these never appear in the published site. The rules are matched case-insensitively at any depth (`DEFAULT_EXCLUDES` in `src/config.js:13`):\n\n| Pattern | What it keeps out |\n|---|---|\n| `**/private/**` | Everything under any directory named `private` |\n| `**/*.draft.md` | Draft documents |\n| `**/.*` | Dot files, and everything inside dot directories (`.env`, `.git/`) |\n| `**/node_modules/**` | Dependencies |\n\n**Symlinks** are also skipped, with a warning, because they could lead into excluded content or outside the wiki.\n\nThe exclusions cover images and other assets as well as documents. A link to an excluded file is shown as a broken link, without writing its path into the page. I built a small temporary wiki that linked to a note and an image inside a dot directory, and neither file's contents reached the output.\n\n**What isn't covered:**\n- A folder named `drafts/` is not excluded; only filenames ending in `.draft.md` are.\n- `notes.draft.markdown` **would be published**, although `.markdown` files count as documents. If drafts can use that extension, this is a gap worth fixing.\n- A file named `private.md` is published, since only directories named `private` are excluded.\n\n**Changing the defaults:** `exclude` in the config file adds more patterns. Setting `useDefaultExcludes: false` turns off all four default rules at once, including the dot-file and `node_modules` ones.\n\nThe requirements analysis (`wiki/docs/requirements-analysis.md`) only requires `private/` and `*.draft.md`; the other exclusions are extra protection in this project. I didn't change anything in the repository."
+  }
+ },
+ "bench-cp-b-c2-3": {
+  "session": "bench-cp-b-c2-3",
+  "project": "bench-cp-b-c2",
+  "scenario": "b",
+  "cp": "c2",
+  "status": "excluded: launch failure, no turn",
+  "variant": null,
+  "qid": "Q03",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-b-c2-4": {
+  "session": "bench-cp-b-c2-4",
+  "project": "bench-cp-b-c2",
+  "scenario": "b",
+  "cp": "c2",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q04",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-b-c2-bench-cp-b-c2-4/bff19ac2-1795-5582-bb9f-4dee86eac1fb.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 4,
+   "usage": {
+    "input": 10,
+    "cache_read": 257059,
+    "cache_write": 49932,
+    "output": 2045
+   },
+   "first": "2026-12-24T20:28:40.685Z",
+   "last": "2026-12-24T20:28:56.739Z",
+   "final_text": "Both headings are kept, and the repeat gets a numeric suffix on its ID. Nothing is merged, renamed or warned about.\n\n**Within one document** (`parseDocument` in `src/document.js:135`), IDs are `<document id>--<heading slug>`. Two `## Goals` headings in `a.md` become `a--goals` and `a--goals-1`. The visible text stays the same. `reserveId` (`src/document.js:190`) keeps adding to the suffix until the ID is unused on the whole page.\n\n**Across documents**, the document prefix keeps them apart, such as `x-a--notes` and `y-a--notes`.\n\n**In links**, each document has its own fragment map that numbers repeats the way GitHub does. `#notes` goes to the first \"Notes\" and `#notes-1` to the second.\n\n**There is a bug in one edge case.** I ran a document with `## Notes`, `## Notes`, `## Notes 1`:\n\n| Heading | ID |\n|---|---|\n| Notes | `r--notes` |\n| Notes | `r--notes-1` |\n| Notes 1 | `r--notes-1-1` |\n\nThe IDs are still unique, but a link to `#notes-1` goes to **\"Notes 1\"**, not the second \"Notes\". The third heading's slug, `notes-1`, overwrites the second heading's entry in the fragment map. GitHub would keep `#notes-1` on the second \"Notes\" and give \"Notes 1\" `notes-1-1`. There is no warning, and the tests cover only plain repeats.\n\nI haven't changed any code. If you want it fixed, the fragment map needs to skip keys that are already taken, as `reserveId` does, and get a test for this case."
+  }
+ },
+ "bench-cp-b-c2-5": {
+  "session": "bench-cp-b-c2-5",
+  "project": "bench-cp-b-c2",
+  "scenario": "b",
+  "cp": "c2",
+  "status": "excluded: launch failure, no turn",
+  "variant": null,
+  "qid": "Q05",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-b-c2-6": {
+  "session": "bench-cp-b-c2-6",
+  "project": "bench-cp-b-c2",
+  "scenario": "b",
+  "cp": "c2",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q12",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-b-c2-bench-cp-b-c2-6/7d29734f-510f-5a6a-9a14-0ee9d3b046bd.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 3,
+   "usage": {
+    "input": 8,
+    "cache_read": 186348,
+    "cache_write": 48607,
+    "output": 1589
+   },
+   "first": "2026-12-24T20:28:42.692Z",
+   "last": "2026-12-24T20:28:56.677Z",
+   "final_text": "Documents appear in the generated `index.html` in this order (from `discover()` in `src/discover.js`):\n\n1. **Depth-first, one folder at a time.** Files and subfolders are sorted together, and a folder's whole contents are published where the folder's name falls.\n2. **Priority names come first in each folder:** `index.md`, then `README.md`, then `overview.md`, ignoring case.\n3. **Everything else is in natural order by name.** Numbers compare by value, so `2-two.md` comes before `10-ten.md`. Other characters compare by code point, so uppercase comes before lowercase (`Zed.md` before `a-first.md`).\n4. **The `order` setting in the config overrides this.** Documents matching its first glob come first, then those matching the second, and so on. Within each group, and for unmatched documents, the order above still applies.\n\nFor example, with no `order` setting, these files from `test/fixtures/mini-wiki` would be published like this:\n\n`01-dir/index.md` → `01-dir/b.md` → `01-dir/other.md` → `2-two.md` → `10-ten.md` → `Zed.md` → `a-first.md`\n\nThe order also affects the page title: without a configured `title`, it comes from the first document's title (`src/cli.js`).\n\nI worked this out from the code and didn't run a build or the tests."
+  }
+ },
+ "bench-cp-b-c4-1": {
+  "session": "bench-cp-b-c4-1",
+  "project": "bench-cp-b-c4",
+  "scenario": "b",
+  "cp": "c4",
+  "status": "excluded: launch failure, no turn",
+  "variant": null,
+  "qid": "Q06",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-b-c4-2": {
+  "session": "bench-cp-b-c4-2",
+  "project": "bench-cp-b-c4",
+  "scenario": "b",
+  "cp": "c4",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q07",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-b-c4-bench-cp-b-c4-2/379157cd-9e03-5452-9188-c105885e7978.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 3,
+   "usage": {
+    "input": 8,
+    "cache_read": 185729,
+    "cache_write": 46485,
+    "output": 1159
+   },
+   "first": "2026-12-24T20:28:42.499Z",
+   "last": "2026-12-24T20:28:52.365Z",
+   "final_text": "Internal Markdown links are resolved in `src/links.js`, inside `createResolver`.\n\n- **Main logic:** `resolve(docRel, hrefRaw, isImage)` at `src/links.js:105` classifies each link or image. It handles these cases:\n  - `#fragment` links within the same document (line 114).\n  - External and disallowed schemes, and protocol-relative URLs (lines 126–133).\n  - Relative paths, rejecting any that escape the wiki root (lines 136–138).\n  - Links to other documents (line 141).\n  - Folder links, which go to the first document found in that folder (line 149).\n  - Assets (line 158), then excluded or missing targets (line 174).\n- **Heading anchors:** `resolveFragment` (`src/links.js:79`) maps a `#heading` to the target's ID. If the heading is missing, it warns and links to the top of the document.\n- **Path helpers:** `normalizeWithin` (line 91) joins and checks relative paths, and `folderIndex` (line 67) picks a folder's document.\n- **Applying the results:** `applyTo(doc)` (`src/links.js:188`) stores each decision on the Markdown link and image tokens.\n\nIt's called from `src/cli.js:80-88`, after all documents have IDs, so links between documents can be resolved. The `link_open` rule at `src/render.js:61` then turns each decision into HTML."
+  }
+ },
+ "bench-cp-b-c5-1": {
+  "session": "bench-cp-b-c5-1",
+  "project": "bench-cp-b-c5",
+  "scenario": "b",
+  "cp": "c5",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q08",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-b-c5-bench-cp-b-c5-1/b41b21e6-5253-5591-9027-2368060f1a41.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 3,
+   "usage": {
+    "input": 8,
+    "cache_read": 182908,
+    "cache_write": 44529,
+    "output": 1302
+   },
+   "first": "2026-12-24T20:28:42.962Z",
+   "last": "2026-12-24T20:28:54.108Z",
+   "final_text": "**No checks failed** in the last recorded validation run: all 68 passed.\n\n| Suite | Command | Passed | Failed |\n|---|---|---|---|\n| Unit, including 11 frozen-dataset cases | `node --test test/unit` | 63/63 | 0 |\n| End-to-end: desktop, mobile, HTTP hosting and 2 earlier search tests | `node --test test/e2e` | 5/5 | 0 |\n\nThe run was recorded on 2026-12-24 for stage 5 (TASK-008), on Node 26.13.1 and Chromium 159. The frozen dataset build produced 12 documents and 1 asset with the expected warnings, and was deterministic across runs.\n\nThat stage did find two defects, both recorded as fixed:\n- A non-empty output directory created by something else was refused, which broke the test contract.\n- A missing favicon caused a 404 console error when the page was served over HTTP.\n\nThese figures come from `wiki/docs/handover.md` and the TASK-008 file; I didn't re-run the tests. The record also notes that Firefox, Safari, real IME input and the Cmd key on macOS haven't been tested. The README and acceptance pass (TASK-007) is still listed as remaining."
+  }
+ },
+ "bench-cp-b-c5-2": {
+  "session": "bench-cp-b-c5-2",
+  "project": "bench-cp-b-c5",
+  "scenario": "b",
+  "cp": "c5",
+  "status": "excluded: launch failure, no turn",
+  "variant": null,
+  "qid": "Q09",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-b-c5-3": {
+  "session": "bench-cp-b-c5-3",
+  "project": "bench-cp-b-c5",
+  "scenario": "b",
+  "cp": "c5",
+  "status": "excluded: launch failure, no turn",
+  "variant": null,
+  "qid": "Q10",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-b-c5-4": {
+  "session": "bench-cp-b-c5-4",
+  "project": "bench-cp-b-c5",
+  "scenario": "b",
+  "cp": "c5",
+  "status": "valid",
+  "variant": null,
+  "qid": "Q11",
+  "note": "retrieval first batch (spawns.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-b-c5-bench-cp-b-c5-4/78f4803b-4600-5e44-a5e5-2160a2402e05.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 6,
+   "usage": {
+    "input": 10,
+    "cache_read": 286334,
+    "cache_write": 67976,
+    "output": 3864
+   },
+   "first": "2026-12-24T20:28:44.251Z",
+   "last": "2026-12-24T20:29:13.743Z",
+   "final_text": "A missing asset or bad internal link **doesn't fail the build**. The page shows a harmless placeholder, a warning goes to stderr, and the exit code is 0.\n\n| Case | What the reader sees | Warning |\n|---|---|---|\n| Link to a missing or excluded file, or a folder with no documents | Muted text with a dotted underline, not clickable. The target path isn't written into the page. | Yes |\n| Link that escapes the wiki root, or points to a disallowed file type such as `.zip` | Same | Yes, but it gives no reason |\n| Valid document, missing heading | Still clickable, with a wavy underline; goes to the top of that document | Yes |\n| Missing image, or an SVG containing script | Dashed box with the alt text (or \"image\"), no `<img>` | Yes |\n| `javascript:` link | Stays as literal Markdown text | No |\n| Raw HTML `<a>` or `<img>` | Shown as escaped text, never checked | No |\n\nThe main handling is in `resolve()` in `src/links.js`, and the placeholders are produced in `src/render.js`. A broken link or image usually logs two warnings, one for the target and one for the page it's on.\n\n**When the build does fail:** if a referenced asset exists but can't be read, it exits 1 with `EACCES`. The previous output is left untouched.\n\n**In the browser** (from reading the code, not tested): an unknown `#fragment` in the URL should leave the page at the top with no message. If a file under `files/` is deleted after the build, you'd get the browser's usual broken image or 404.\n\n**Gaps I found with a test wiki:**\n1. **A file with `#` in its name can't be linked.** `[x](c%23.md)` is decoded before the `#fragment` is split off, so it looks for a file called `c` (`src/links.js`, in `resolve()`).\n2. **Links starting with `/` behave inconsistently.** `/sub/page.md` is broken from a root document, but `/page.md` inside `sub/` resolves to `sub/page.md`, as if the slash weren't there.\n3. **An image pointing at a `.md` file** shows the placeholder with no warning.\n4. **A query string** (`page.md?x=1`) makes an otherwise valid link broken.\n\nThere's also no strict option to make broken references fail a CI build.\n\nAll 63 unit tests pass; I didn't run the browser tests, and I changed nothing in the repository. I can fix the first three if you like; each should be a small change with a test."
+  }
+ }
+}

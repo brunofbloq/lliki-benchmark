@@ -1,0 +1,22 @@
+{
+ "worktree": "<ao-data>/worktrees/bench-cp-a-c5/bench-cp-a-c5-12",
+ "build_exit": 0,
+ "meta_pages": [
+  {
+   "page": "index.html",
+   "meta_len": 160,
+   "first_p_len": 192,
+   "match": true
+  }
+ ],
+ "meta_ok": true,
+ "unit": {
+  "exit": 0,
+  "summary": [
+   "ℹ tests 59",
+   "ℹ suites 0",
+   "ℹ pass 59"
+  ]
+ },
+ "R5_pass": 1
+}

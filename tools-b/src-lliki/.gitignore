@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+SHA256SUMS
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+debian/.debhelper/
+debian/files
+debian/*.substvars
+*.deb
+*.bak.*
+
+# Obsidian vault settings and cache
+wiki/.obsidian/
+.obsidian/
+*.canvas
+
+# Lliki local LLM handover state
+/wiki/tasks/scratchpad.md
+# Lliki generated task backups
+/wiki/tasks/.backup/
+CLAUDE.md
+
+# cocoindex-code local index
+.cocoindex_code/

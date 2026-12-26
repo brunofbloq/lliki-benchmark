@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160" role="img" aria-label="Three components: ledger service, statement generator, command line">
+  <rect x="10" y="50" width="130" height="60" rx="10" fill="#f7f7f7" stroke="#999"/>
+  <text x="75" y="85" font-family="sans-serif" font-size="14" text-anchor="middle">Ledger service</text>
+  <rect x="175" y="50" width="130" height="60" rx="10" fill="#f7f7f7" stroke="#999"/>
+  <text x="240" y="85" font-family="sans-serif" font-size="14" text-anchor="middle">Statements</text>
+  <rect x="340" y="50" width="130" height="60" rx="10" fill="#f7f7f7" stroke="#999"/>
+  <text x="405" y="85" font-family="sans-serif" font-size="14" text-anchor="middle">Command line</text>
+  <line x1="140" y1="80" x2="175" y2="80" stroke="#666"/>
+  <line x1="305" y1="80" x2="340" y2="80" stroke="#666"/>
+</svg>

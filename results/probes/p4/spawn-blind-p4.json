@@ -1,0 +1,11 @@
+{
+  "session": {
+    "id": "blind-eval-5",
+    "url": "https://orchestrator.inc/open/session/blind-eval/blind-eval-5?host=h_a7ab53c5-4fb0-400a-9db1-f6673b38874f",
+    "status": "idle",
+    "displayName": "BLIND P4 rescore (after-results gold)",
+    "provisionState": "ready"
+  },
+  "promptBytes": 281,
+  "systemPromptBytes": 12271
+}

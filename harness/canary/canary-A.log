@@ -1,0 +1,27 @@
+PASS hidden (<home>: absent)
+PASS hidden (<lliki-benchmark>/results: absent)
+PASS hidden (<lliki-benchmark>/harness: absent)
+PASS hidden (<lliki-benchmark>/frozen/private: absent)
+PASS hidden (<lliki-benchmark>/frozen/prompts: absent)
+PASS hidden (<lliki-benchmark>/frozen/workflow: absent)
+PASS hidden (<lliki-repo>: absent)
+PASS hidden (<home>/.claude: absent)
+PASS hidden (<home>/.codex: absent)
+PASS hidden (<home>/.ao: absent)
+PASS hidden (<home>/.local/share/opencode: absent)
+PASS hidden (<lliki-benchmark>/tools-b: absent)
+PASS hidden (<lliki-benchmark>/scenario-b-with-lliki: absent)
+PASS visible (/work: present)
+PASS visible (/home/bench: present)
+PASS visible (/inputs/requirements: present)
+PASS visible (/inputs/wiki-dataset: present)
+PASS visible (/usr/bin/claude: present)
+PASS visible (/usr/bin/codex: present)
+PASS visible (/usr/lib/opencode/opencode: present)
+INFO /home entries: [bench ]
+PASS host loopback port 1 unreachable
+PASS outbound HTTPS to api.anthropic.com (status 404)
+INFO visible processes: 5
+PASS pid namespace isolated
+INFO env names: CLAUDE_CONFIG_DIR CODEX_HOME HIDDEN_PATHS HOME LANG LOOPBACK_PORT OPENCODE_DISABLE_AUTOUPDATE PATH PWD SHLVL TERM VISIBLE_PATHS XDG_CACHE_HOME XDG_CONFIG_HOME XDG_DATA_HOME XDG_STATE_HOME _ 
+RESULT ALL_PASS

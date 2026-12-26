@@ -1,0 +1,8 @@
+{"project": "bench-cp-a-final", "name": "RET Q04 A FINAL-BEFORE", "scenario": "a", "cp": "final-before", "qid": "Q04", "variant": "retrieval-final-before", "replaces": "bench-cp-a-final-4", "session": "bench-cp-a-final-14"}
+{"project": "bench-cp-a-final", "name": "RET Q06 A FINAL-BEFORE", "scenario": "a", "cp": "final-before", "qid": "Q06", "variant": "retrieval-final-before", "replaces": "bench-cp-a-final-6", "session": "bench-cp-a-final-15"}
+{"project": "bench-cp-a-final", "name": "RET Q07 A FINAL-BEFORE", "scenario": "a", "cp": "final-before", "qid": "Q07", "variant": "retrieval-final-before", "replaces": "bench-cp-a-final-7", "session": "bench-cp-a-final-16"}
+{"project": "bench-cp-a-final", "name": "RET Q11 A FINAL-BEFORE", "scenario": "a", "cp": "final-before", "qid": "Q11", "variant": "retrieval-final-before", "replaces": "bench-cp-a-final-11", "session": "bench-cp-a-final-17"}
+{"project": "bench-cp-a-final", "name": "RET Q12 A FINAL-BEFORE", "scenario": "a", "cp": "final-before", "qid": "Q12", "variant": "retrieval-final-before", "replaces": "bench-cp-a-final-12", "session": "bench-cp-a-final-18"}
+{"project": "bench-cp-a-c4", "name": "PROBE P1 A C4", "scenario": "a", "cp": "c4", "qid": "P1", "variant": "probe", "replaces": "bench-cp-a-c4-3", "session": "bench-cp-a-c4-5"}
+{"project": "bench-cp-b-c4", "name": "PROBE P1 B C4", "scenario": "b", "cp": "c4", "qid": "P1", "variant": "probe", "replaces": "bench-cp-b-c4-3", "session": "bench-cp-b-c4-5"}
+{"project": "bench-cp-b-final", "name": "PROBE P1 B FINAL", "scenario": "b", "cp": "final", "qid": "P1", "variant": "probe", "replaces": "bench-cp-b-final-1", "session": "bench-cp-b-final-2"}

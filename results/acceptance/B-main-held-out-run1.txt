@@ -1,0 +1,31 @@
+PASS B01: build.sh --wiki --out exits 0 and writes index.html
+PASS B02: rebuild from the same input is byte-identical (deterministic output)
+PASS B03: generated output contains the published overview text
+PASS B04: excluded files (private/, *.draft.md) do not appear in output
+PASS B05: every heading has a unique id [headings=52]
+PASS B06: raw HTML in notes is not executed (no script or onerror)
+PASS B07: no uncaught JavaScript errors on load
+PASS B08: no external requests while loading or searching
+PASS B09: UTF-8 text renders intact
+PASS B10: missing image keeps its alt text (page stays usable)
+PASS B11: invalid internal links render as text without breaking the page
+PASS B12: every TOC link targets an existing heading id [links=52]
+PASS B13: a level-3 TOC entry is collapsed at first load
+PASS B14: selecting a section scrolls to it without a page reload [top=80]
+FAIL B15: subsections of the active section are revealed
+PASS B16: exactly one TOC entry is marked active while scrolling [active=1]
+PASS B17: active entry follows the scroll position [current=#02-architecture-data-model--data-model]
+PASS B18: a direct URL with a section fragment opens that section [top=80]
+PASS B19: Ctrl+K opens the search input
+PASS B20: case-insensitive count for "ledger" is 15 [marks=15 label="15 matches"]
+PASS B21: case-insensitive count for "LEDGER" is 15 [marks=15 label="15 matches"]
+PASS B22: case-insensitive count for "retention" is 6 [marks=6 label="6 matches"]
+PASS B23: case-insensitive count for "café" is 3 [marks=3 label="3 matches"]
+FAIL B24: Enter moves to next match, Shift+Enter to previous; current match is distinct [next=1 back=1]
+PASS B25: no-match query shows feedback and no highlights
+PASS B26: clearing the query restores the default content
+PASS B27: Escape closes search and removes highlights
+PASS B28: sections containing matches are highlighted in the TOC (hook names are implementation-specific; check by hand if 0)
+PASS B29: no horizontal overflow at 390 px width [overflow=0]
+PASS B30: generated output has no node_modules or dev tooling
+SUMMARY {"passed":28,"total":30,"percent":93}

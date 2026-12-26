@@ -1,0 +1,11 @@
+{
+  "session": {
+    "id": "bench-cp-a-c5-11",
+    "url": "https://orchestrator.inc/open/session/bench-cp-a-c5/bench-cp-a-c5-11?host=h_a7ab53c5-4fb0-400a-9db1-f6673b38874f",
+    "status": "idle",
+    "displayName": "PROBE P2 X A C5",
+    "provisionState": "ready"
+  },
+  "promptBytes": 78,
+  "systemPromptBytes": 14547
+}

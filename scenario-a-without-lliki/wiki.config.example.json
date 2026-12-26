@@ -1,0 +1,7 @@
+{
+  "title": "Harbor Ledger",
+  "include": ["**/*.md"],
+  "exclude": ["05-testing/**"],
+  "order": ["01-overview/index.md", "02-architecture/**"],
+  "useDefaultExcludes": true
+}

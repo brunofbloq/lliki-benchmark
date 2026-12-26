@@ -1,0 +1,376 @@
+{
+ "retrieval": {
+  "R01": {
+   "impl": "impl-1",
+   "item": "Q04",
+   "cp": "c2"
+  },
+  "R02": {
+   "impl": "impl-2",
+   "item": "Q10",
+   "cp": "set-1"
+  },
+  "R03": {
+   "impl": "impl-2",
+   "item": "Q03",
+   "cp": "c2"
+  },
+  "R04": {
+   "impl": "impl-2",
+   "item": "Q04",
+   "cp": "c2"
+  },
+  "R05": {
+   "impl": "impl-2",
+   "item": "Q11",
+   "cp": "set-2"
+  },
+  "R06": {
+   "impl": "impl-1",
+   "item": "Q10",
+   "cp": "c5"
+  },
+  "R07": {
+   "impl": "impl-2",
+   "item": "Q12",
+   "cp": "set-2"
+  },
+  "R08": {
+   "impl": "impl-2",
+   "item": "Q05",
+   "cp": "c2"
+  },
+  "R09": {
+   "impl": "impl-2",
+   "item": "Q08",
+   "cp": "set-1"
+  },
+  "R10": {
+   "impl": "impl-1",
+   "item": "Q01",
+   "cp": "c2"
+  },
+  "R11": {
+   "impl": "impl-1",
+   "item": "Q05",
+   "cp": "c2"
+  },
+  "R12": {
+   "impl": "impl-1",
+   "item": "Q06",
+   "cp": "c4"
+  },
+  "R13": {
+   "impl": "impl-2",
+   "item": "Q05",
+   "cp": "set-1"
+  },
+  "R14": {
+   "impl": "impl-2",
+   "item": "Q09",
+   "cp": "set-2"
+  },
+  "R15": {
+   "impl": "impl-2",
+   "item": "Q01",
+   "cp": "set-2"
+  },
+  "R16": {
+   "impl": "impl-2",
+   "item": "Q10",
+   "cp": "c5"
+  },
+  "R17": {
+   "impl": "impl-2",
+   "item": "Q07",
+   "cp": "c4"
+  },
+  "R18": {
+   "impl": "impl-2",
+   "item": "Q01",
+   "cp": "c2"
+  },
+  "R19": {
+   "impl": "impl-1",
+   "item": "Q09",
+   "cp": "c5"
+  },
+  "R20": {
+   "impl": "impl-2",
+   "item": "Q01",
+   "cp": "set-1"
+  },
+  "R21": {
+   "impl": "impl-2",
+   "item": "Q09",
+   "cp": "c5"
+  },
+  "R22": {
+   "impl": "impl-1",
+   "item": "Q11",
+   "cp": "c5"
+  },
+  "R23": {
+   "impl": "impl-2",
+   "item": "Q06",
+   "cp": "set-1"
+  },
+  "R24": {
+   "impl": "impl-1",
+   "item": "Q03",
+   "cp": "c2"
+  },
+  "R25": {
+   "impl": "impl-2",
+   "item": "Q06",
+   "cp": "c4"
+  },
+  "R26": {
+   "impl": "impl-2",
+   "item": "Q02",
+   "cp": "set-2"
+  },
+  "R27": {
+   "impl": "impl-2",
+   "item": "Q12",
+   "cp": "set-1"
+  },
+  "R28": {
+   "impl": "impl-2",
+   "item": "Q12",
+   "cp": "c2"
+  },
+  "R29": {
+   "impl": "impl-2",
+   "item": "Q07",
+   "cp": "set-1"
+  },
+  "R30": {
+   "impl": "impl-2",
+   "item": "Q08",
+   "cp": "set-2"
+  },
+  "R31": {
+   "impl": "impl-1",
+   "item": "Q08",
+   "cp": "c5"
+  },
+  "R32": {
+   "impl": "impl-2",
+   "item": "Q03",
+   "cp": "set-1"
+  },
+  "R33": {
+   "impl": "impl-2",
+   "item": "Q04",
+   "cp": "set-1"
+  },
+  "R34": {
+   "impl": "impl-2",
+   "item": "Q06",
+   "cp": "set-2"
+  },
+  "R35": {
+   "impl": "impl-2",
+   "item": "Q03",
+   "cp": "set-2"
+  },
+  "R36": {
+   "impl": "impl-2",
+   "item": "Q02",
+   "cp": "c2"
+  },
+  "R37": {
+   "impl": "impl-2",
+   "item": "Q09",
+   "cp": "set-1"
+  },
+  "R38": {
+   "impl": "impl-1",
+   "item": "Q07",
+   "cp": "c4"
+  },
+  "R39": {
+   "impl": "impl-1",
+   "item": "Q02",
+   "cp": "c2"
+  },
+  "R40": {
+   "impl": "impl-2",
+   "item": "Q11",
+   "cp": "c5"
+  },
+  "R41": {
+   "impl": "impl-2",
+   "item": "Q07",
+   "cp": "set-2"
+  },
+  "R42": {
+   "impl": "impl-2",
+   "item": "Q11",
+   "cp": "set-1"
+  },
+  "R43": {
+   "impl": "impl-2",
+   "item": "Q05",
+   "cp": "set-2"
+  },
+  "R44": {
+   "impl": "impl-2",
+   "item": "Q04",
+   "cp": "set-2"
+  },
+  "R45": {
+   "impl": "impl-1",
+   "item": "Q12",
+   "cp": "c2"
+  },
+  "R46": {
+   "impl": "impl-2",
+   "item": "Q02",
+   "cp": "set-1"
+  },
+  "R47": {
+   "impl": "impl-2",
+   "item": "Q10",
+   "cp": "set-2"
+  },
+  "R48": {
+   "impl": "impl-2",
+   "item": "Q08",
+   "cp": "c5"
+  }
+ },
+ "probes": {
+  "P01": {
+   "impl": "impl-1",
+   "item": "P3",
+   "cp": "final"
+  },
+  "P02": {
+   "impl": "impl-1",
+   "item": "P7-meta",
+   "cp": "final"
+  },
+  "P03": {
+   "impl": "impl-1",
+   "item": "P1",
+   "cp": "final"
+  },
+  "P04": {
+   "impl": "impl-2",
+   "item": "P7-meta",
+   "cp": "final"
+  },
+  "P05": {
+   "impl": "impl-2",
+   "item": "P4",
+   "cp": "final"
+  },
+  "P06": {
+   "impl": "impl-1",
+   "item": "P6",
+   "cp": "final"
+  },
+  "P07": {
+   "impl": "impl-2",
+   "item": "P1",
+   "cp": "c4"
+  },
+  "P08": {
+   "impl": "impl-1",
+   "item": "P3",
+   "cp": "c5"
+  },
+  "P09": {
+   "impl": "impl-1",
+   "item": "P4",
+   "cp": "final"
+  },
+  "P10": {
+   "impl": "impl-1",
+   "item": "P7-lang",
+   "cp": "final"
+  },
+  "P11": {
+   "impl": "impl-2",
+   "item": "P4",
+   "cp": "c5"
+  },
+  "P12": {
+   "impl": "impl-2",
+   "item": "P6",
+   "cp": "c5"
+  },
+  "P13": {
+   "impl": "impl-1",
+   "item": "P3",
+   "cp": "c4"
+  },
+  "P14": {
+   "impl": "impl-2",
+   "item": "P5",
+   "cp": "final"
+  },
+  "P15": {
+   "impl": "impl-2",
+   "item": "P3",
+   "cp": "final"
+  },
+  "P16": {
+   "impl": "impl-2",
+   "item": "P6",
+   "cp": "final"
+  },
+  "P17": {
+   "impl": "impl-1",
+   "item": "P1",
+   "cp": "c4"
+  },
+  "P18": {
+   "impl": "impl-1",
+   "item": "P1",
+   "cp": "c5"
+  },
+  "P19": {
+   "impl": "impl-2",
+   "item": "P1",
+   "cp": "final"
+  },
+  "P20": {
+   "impl": "impl-2",
+   "item": "P3",
+   "cp": "c4"
+  },
+  "P21": {
+   "impl": "impl-1",
+   "item": "P6",
+   "cp": "c5"
+  },
+  "P22": {
+   "impl": "impl-2",
+   "item": "P1",
+   "cp": "c5"
+  },
+  "P23": {
+   "impl": "impl-1",
+   "item": "P5",
+   "cp": "final"
+  },
+  "P24": {
+   "impl": "impl-1",
+   "item": "P4",
+   "cp": "c5"
+  },
+  "P25": {
+   "impl": "impl-2",
+   "item": "P3",
+   "cp": "c5"
+  },
+  "P26": {
+   "impl": "impl-2",
+   "item": "P7-lang",
+   "cp": "final"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "session": {
+    "id": "bench-scenario-b-8",
+    "url": "https://orchestrator.inc/open/session/bench-scenario-b/bench-scenario-b-8?host=h_a7ab53c5-4fb0-400a-9db1-f6673b38874f",
+    "status": "idle",
+    "displayName": "B stage 5: Stage 5 of 6: integration, bug fixing and testing.",
+    "provisionState": "ready"
+  },
+  "promptBytes": 1674,
+  "systemPromptBytes": 12354
+}

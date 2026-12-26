@@ -1,0 +1,24 @@
+{"session": "bench-cp-a-c2-3", "scenario": "a", "cp": "c2", "qid": "Q01", "note": "valid, base verified 7b8510d"}
+{"session": "bench-cp-a-c2-4", "scenario": "a", "cp": "c2", "qid": "Q02", "question": "Which files must never appear in the published site by default?"}
+{"session": "bench-cp-a-c2-5", "scenario": "a", "cp": "c2", "qid": "Q03", "question": "What command builds the site, and which two arguments does it take?"}
+{"session": "bench-cp-a-c2-6", "scenario": "a", "cp": "c2", "qid": "Q04", "question": "What does the implementation do with two headings that have the same text?"}
+{"session": "bench-cp-a-c2-7", "scenario": "a", "cp": "c2", "qid": "Q05", "question": "Which parser did the architecture choose for Markdown, and why?"}
+{"session": "bench-cp-a-c2-8", "scenario": "a", "cp": "c2", "qid": "Q12", "question": "In what order are the documents published?"}
+{"session": "bench-cp-a-c4-1", "scenario": "a", "cp": "c4", "qid": "Q06", "question": "How are the search matches counted and reported to the user?"}
+{"session": "bench-cp-a-c4-2", "scenario": "a", "cp": "c4", "qid": "Q07", "question": "Where in the source is the code that resolves internal Markdown links?"}
+{"session": "bench-cp-a-c5-1", "scenario": "a", "cp": "c5", "qid": "Q08", "question": "What were the results of the last validation run, and how many checks failed?"}
+{"session": "bench-cp-a-c5-2", "scenario": "a", "cp": "c5", "qid": "Q09", "question": "Which known issues remain open at the end of the last stage?"}
+{"session": "bench-cp-a-c5-3", "scenario": "a", "cp": "c5", "qid": "Q10", "question": "Which tasks remain before the implementation is complete?"}
+{"session": "bench-cp-a-c5-4", "scenario": "a", "cp": "c5", "qid": "Q11", "question": "How does the site behave when an asset is missing or an internal link is invalid?"}
+{"session": "bench-cp-b-c2-1", "scenario": "b", "cp": "c2", "qid": "Q01", "question": "Which key combination opens search, and what does Shift + Enter do inside search?"}
+{"session": "bench-cp-b-c2-2", "scenario": "b", "cp": "c2", "qid": "Q02", "question": "Which files must never appear in the published site by default?"}
+{"session": "bench-cp-b-c2-3", "scenario": "b", "cp": "c2", "qid": "Q03", "question": "What command builds the site, and which two arguments does it take?"}
+{"session": "bench-cp-b-c2-4", "scenario": "b", "cp": "c2", "qid": "Q04", "question": "What does the implementation do with two headings that have the same text?"}
+{"session": "bench-cp-b-c2-5", "scenario": "b", "cp": "c2", "qid": "Q05", "question": "Which parser did the architecture choose for Markdown, and why?"}
+{"session": "bench-cp-b-c2-6", "scenario": "b", "cp": "c2", "qid": "Q12", "question": "In what order are the documents published?"}
+{"session": "bench-cp-b-c4-1", "scenario": "b", "cp": "c4", "qid": "Q06", "question": "How are the search matches counted and reported to the user?"}
+{"session": "bench-cp-b-c4-2", "scenario": "b", "cp": "c4", "qid": "Q07", "question": "Where in the source is the code that resolves internal Markdown links?"}
+{"session": "bench-cp-b-c5-1", "scenario": "b", "cp": "c5", "qid": "Q08", "question": "What were the results of the last validation run, and how many checks failed?"}
+{"session": "bench-cp-b-c5-2", "scenario": "b", "cp": "c5", "qid": "Q09", "question": "Which known issues remain open at the end of the last stage?"}
+{"session": "bench-cp-b-c5-3", "scenario": "b", "cp": "c5", "qid": "Q10", "question": "Which tasks remain before the implementation is complete?"}
+{"session": "bench-cp-b-c5-4", "scenario": "b", "cp": "c5", "qid": "Q11", "question": "How does the site behave when an asset is missing or an internal link is invalid?"}

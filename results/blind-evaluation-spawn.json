@@ -1,0 +1,11 @@
+{
+  "session": {
+    "id": "blind-eval-1",
+    "url": "https://orchestrator.inc/open/session/blind-eval/blind-eval-1?host=h_a7ab53c5-4fb0-400a-9db1-f6673b38874f",
+    "status": "idle",
+    "displayName": "BLIND evaluation (code quality)",
+    "provisionState": "ready"
+  },
+  "promptBytes": 141,
+  "systemPromptBytes": 12012
+}

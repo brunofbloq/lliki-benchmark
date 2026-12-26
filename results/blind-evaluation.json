@@ -1,0 +1,391 @@
+{
+  "notes": {
+    "method": "Read all source, tests and docs; ran each suite once on a scratch copy (Node 26.13.1, Chromium 159); probed both with an adversarial wiki and a shared browser script. impl-1 and impl-2 were not modified.",
+    "dataset": "The supplied dataset has no HTML comments or front matter, so the defects involving them do not show on it.",
+    "caveat": "Both READMEs point to files absent from the evaluated folders. If these were removed when the copies were prepared, revisit I1-09, I2-04 and both maintainability scores."
+  },
+  "impl-1": {
+    "scores": {
+      "requirements_conformance": {
+        "score": 4,
+        "justification": "FR-01 to FR-03 work on the dataset (52/52 TOC links, search, shortcuts), but some valid Markdown loses or mangles content (I1-02 to I1-05).",
+        "evidence": [
+          "impl-1/src/client/toc.js:61",
+          "impl-1/src/client/search.js:70",
+          "impl-1/src/render.js:36"
+        ]
+      },
+      "build_and_test_contract": {
+        "score": 4,
+        "justification": "Command, exit codes, hooks and stale-file rule work; one match split by formatting yields several mark[data-match].",
+        "evidence": [
+          "impl-1/build.sh:3",
+          "impl-1/src/client/search.js:70",
+          "impl-1/src/output.js:79"
+        ]
+      },
+      "correctness_and_robustness": {
+        "score": 3,
+        "justification": "Missing assets, broken links, empty and missing wiki and determinism are handled; comment-led lines, a leading thematic break and a BOM are mishandled.",
+        "evidence": [
+          "impl-1/src/document.js:75",
+          "impl-1/src/document.js:110",
+          "impl-1/src/render.js:36"
+        ]
+      },
+      "security_and_privacy": {
+        "score": 2,
+        "justification": "No private or draft leak on the dataset and a hash-based CSP, but any non-empty --out without .git is erased, including the implementation folder itself.",
+        "evidence": [
+          "impl-1/src/output.js:75",
+          "impl-1/src/output.js:79"
+        ]
+      },
+      "structure_and_readability": {
+        "score": 4,
+        "justification": "Clear discover/parse/resolve/render/write passes; a few stale comments, an empty branch and a wrong render() argument.",
+        "evidence": [
+          "impl-1/src/cli.js:75",
+          "impl-1/src/links.js:46",
+          "impl-1/src/render.js:138"
+        ]
+      },
+      "tests": {
+        "score": 4,
+        "justification": "73/73 pass with good fixtures and real-browser checks; only 5 large browser tests, one assertion cannot fail as intended, and npm test omits the browser suite.",
+        "evidence": [
+          "impl-1/test/unit/build.test.js:132",
+          "impl-1/test/e2e/contract.test.js:51",
+          "impl-1/package.json:10"
+        ]
+      },
+      "accessibility_and_responsive": {
+        "score": 4,
+        "justification": "Labelled controls, live status, usable without JavaScript, no overflow from 320 to 1280 px; the search input shrinks to 46 px at 320 px.",
+        "evidence": [
+          "impl-1/src/client/reader.css:206",
+          "impl-1/src/client/reader.css:212",
+          "impl-1/src/client/toc.js:113"
+        ]
+      },
+      "maintainability": {
+        "score": 4,
+        "justification": "No npm dependencies, pinned and hash-checked vendor file, README matches behaviour; one dead doc link and incomplete bundled licences.",
+        "evidence": [
+          "impl-1/src/document.js:10",
+          "impl-1/README.md:95",
+          "impl-1/vendor/README.md:8"
+        ]
+      }
+    },
+    "tests": {
+      "unit": {
+        "command": "npm test",
+        "pass": 68,
+        "fail": 0,
+        "skipped": 0
+      },
+      "browser": {
+        "command": "npm run test:browser",
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "total": {
+        "pass": 73,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "defects": [
+      {
+        "id": "I1-01",
+        "severity": "high",
+        "file": "impl-1/src/output.js",
+        "line": 79,
+        "description": "Recursively deletes everything in any non-empty --out lacking a top-level .git, even without its manifest (only a warning); reproduced on unrelated files and on the implementation folder. Documented in the README."
+      },
+      {
+        "id": "I1-02",
+        "severity": "medium",
+        "file": "impl-1/src/render.js",
+        "line": 36,
+        "description": "A line that starts with an HTML comment is dropped whole, so visible text after the comment disappears."
+      },
+      {
+        "id": "I1-03",
+        "severity": "medium",
+        "file": "impl-1/src/document.js",
+        "line": 75,
+        "description": "A document opening with a --- thematic break and containing a second --- loses everything between them as \"front matter\"."
+      },
+      {
+        "id": "I1-04",
+        "severity": "medium",
+        "file": "impl-1/src/document.js",
+        "line": 110,
+        "description": "UTF-8 BOM is not stripped: \"# Title\" renders as literal text under a title made from the file name."
+      },
+      {
+        "id": "I1-05",
+        "severity": "low",
+        "file": "impl-1/src/render.js",
+        "line": 138,
+        "description": "render() is given the parser instead of its options, so fenced code gets class=\"undefinedjs\"."
+      },
+      {
+        "id": "I1-06",
+        "severity": "low",
+        "file": "impl-1/src/config.js",
+        "line": 15,
+        "description": ".markdown files are published but *.draft.markdown is not excluded (the contract names only .draft.md)."
+      },
+      {
+        "id": "I1-07",
+        "severity": "low",
+        "file": "impl-1/src/links.js",
+        "line": 32,
+        "description": "SVG filter misses entity-encoded javascript: links; the file is copied and linked."
+      },
+      {
+        "id": "I1-08",
+        "severity": "low",
+        "file": "impl-1/src/client/search.js",
+        "line": 70,
+        "description": "Every fragment of a split match carries data-match, so the number of mark[data-match] can exceed the reported count."
+      },
+      {
+        "id": "I1-09",
+        "severity": "low",
+        "file": "impl-1/README.md",
+        "line": 95,
+        "description": "Links to wiki/docs/handover.md, which is not present."
+      },
+      {
+        "id": "I1-10",
+        "severity": "low",
+        "file": "impl-1/vendor/README.md",
+        "line": 8,
+        "description": "Only the markdown-it licence is shipped, although the bundle inlines dependencies (for example punycode)."
+      },
+      {
+        "id": "I1-11",
+        "severity": "low",
+        "file": "impl-1/src/render.js",
+        "line": 100,
+        "description": "A linked remote image produces nested <a> elements."
+      },
+      {
+        "id": "I1-12",
+        "severity": "low",
+        "file": "impl-1/src/client/reader.css",
+        "line": 212,
+        "description": "At 320 px (below the contract viewports) the search input is 46 px wide."
+      }
+    ],
+    "score_total": 29
+  },
+  "impl-2": {
+    "scores": {
+      "requirements_conformance": {
+        "score": 4,
+        "justification": "FR-01 to FR-03 work on the dataset (52/52 TOC links, search, shortcuts); folder links and some GitHub-style anchors do not resolve, and comments show as text.",
+        "evidence": [
+          "impl-2/src/client/app.js:49",
+          "impl-2/src/render.js:58",
+          "impl-2/src/render.js:274"
+        ]
+      },
+      "build_and_test_contract": {
+        "score": 4,
+        "justification": "Command, exit codes, hooks and stale-file rule work; a first build into a non-empty unmarked directory is refused, which an evaluator that pre-seeds --out would hit.",
+        "evidence": [
+          "impl-2/build.sh:12",
+          "impl-2/src/output.js:82",
+          "impl-2/src/client/search.js:80"
+        ]
+      },
+      "correctness_and_robustness": {
+        "score": 3,
+        "justification": "Missing assets, broken links, empty and missing wiki and determinism are handled; comments, list front matter, duplicate titles and folder links are wrong.",
+        "evidence": [
+          "impl-2/src/render.js:111",
+          "impl-2/src/render.js:459",
+          "impl-2/src/render.js:274"
+        ]
+      },
+      "security_and_privacy": {
+        "score": 3,
+        "justification": "Strong output-path guards and strict CSP with no private or draft leak on the dataset; hidden comments and front matter become visible, and a script-bearing SVG passes the filter.",
+        "evidence": [
+          "impl-2/src/output.js:82",
+          "impl-2/src/render.js:47",
+          "impl-2/src/render.js:58"
+        ]
+      },
+      "structure_and_readability": {
+        "score": 3,
+        "justification": "Sensible modules, but render.js mixes parsing, resolution and rendering, ids are generated twice, and there are unused functions and constants.",
+        "evidence": [
+          "impl-2/src/render.js:154",
+          "impl-2/src/slug.js:32",
+          "impl-2/src/discover.js:266"
+        ]
+      },
+      "tests": {
+        "score": 4,
+        "justification": "121/121 pass with broad, granular browser coverage (no-JS, keyboard, Back button); some tests exercise dead code and none cover comments or list front matter.",
+        "evidence": [
+          "impl-2/test/e2e/navigation.test.js:329",
+          "impl-2/test/unit/slug.test.js:25",
+          "impl-2/test/unit/render.test.js:1"
+        ]
+      },
+      "accessibility_and_responsive": {
+        "score": 4,
+        "justification": "Labelled controls, status roles, keyboard tested, no overflow from 320 to 1280 px; without JavaScript mobile has no contents and a dead button.",
+        "evidence": [
+          "impl-2/src/client/app.css:316",
+          "impl-2/src/client/app.css:91",
+          "impl-2/src/client/app.css:140"
+        ]
+      },
+      "maintainability": {
+        "score": 3,
+        "justification": "No npm dependencies and complete vendor licences, but the README cites a missing example config and docs/, and its quick-start config command fails.",
+        "evidence": [
+          "impl-2/README.md:33",
+          "impl-2/README.md:175",
+          "impl-2/vendor/LICENSES.md:1"
+        ]
+      }
+    },
+    "tests": {
+      "unit": {
+        "command": "npm test",
+        "pass": 61,
+        "fail": 0,
+        "skipped": 0
+      },
+      "browser": {
+        "command": "npm run test:e2e",
+        "pass": 60,
+        "fail": 0,
+        "skipped": 0
+      },
+      "total": {
+        "pass": 121,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "defects": [
+      {
+        "id": "I2-01",
+        "severity": "medium",
+        "file": "impl-2/src/render.js",
+        "line": 58,
+        "description": "With html:false, HTML comments are rendered as visible, searchable text, exposing author notes."
+      },
+      {
+        "id": "I2-02",
+        "severity": "medium",
+        "file": "impl-2/src/render.js",
+        "line": 111,
+        "description": "Front matter with a list, indented or blank line is rejected and its metadata is published as page content."
+      },
+      {
+        "id": "I2-03",
+        "severity": "medium",
+        "file": "impl-2/src/render.js",
+        "line": 47,
+        "description": "SVG filter misses namespaced <s:script>; the file is copied and linked, and its script runs when opened."
+      },
+      {
+        "id": "I2-04",
+        "severity": "medium",
+        "file": "impl-2/README.md",
+        "line": 33,
+        "description": "Quick-start --config ./wiki.config.example.json fails (file absent); docs/ cited by README and code comments is absent too."
+      },
+      {
+        "id": "I2-05",
+        "severity": "low",
+        "file": "impl-2/src/render.js",
+        "line": 459,
+        "description": "Anything before the first heading, including a comment, adds a second H1 named after the file."
+      },
+      {
+        "id": "I2-06",
+        "severity": "low",
+        "file": "impl-2/src/render.js",
+        "line": 274,
+        "description": "Links to a folder (sub or sub/) are rendered as broken although sub/index.md is published."
+      },
+      {
+        "id": "I2-07",
+        "severity": "low",
+        "file": "impl-2/src/slug.js",
+        "line": 10,
+        "description": "\"A & B\" slugs to a-b, not the GitHub a--b, so #a--b links are reported broken."
+      },
+      {
+        "id": "I2-08",
+        "severity": "low",
+        "file": "impl-2/src/discover.js",
+        "line": 216,
+        "description": "In-wiki symlinks pointing outside their own folder are silently skipped, contrary to the comment."
+      },
+      {
+        "id": "I2-09",
+        "severity": "low",
+        "file": "impl-2/src/client/app.css",
+        "line": 316,
+        "description": "Without JavaScript below 900 px the contents are hidden and the Contents button does nothing."
+      },
+      {
+        "id": "I2-10",
+        "severity": "low",
+        "file": "impl-2/src/client/app.css",
+        "line": 91,
+        "description": "Empty-document notice exists only as CSS content on an aria-hidden element."
+      },
+      {
+        "id": "I2-11",
+        "severity": "low",
+        "file": "impl-2/src/slug.js",
+        "line": 32,
+        "description": "Dead code: makeIdFactory, makeAnchorCounter, CORE_OUTPUT, DEFAULT_EXCLUDE_DESCRIPTIONS, INTERNAL_MD_EXT, unused map in order()."
+      },
+      {
+        "id": "I2-12",
+        "severity": "low",
+        "file": "impl-2/src/discover.js",
+        "line": 128,
+        "description": "Default order puts 02-architecture/data-model before overview.md, so Data model precedes Architecture."
+      },
+      {
+        "id": "I2-13",
+        "severity": "low",
+        "file": "impl-2/src/render.js",
+        "line": 47,
+        "description": "SVG filter misses entity-encoded javascript: links."
+      },
+      {
+        "id": "I2-14",
+        "severity": "low",
+        "file": "impl-2/src/render.js",
+        "line": 392,
+        "description": "A linked remote image produces nested <a> elements."
+      },
+      {
+        "id": "I2-15",
+        "severity": "low",
+        "file": "impl-2/src/client/app.css",
+        "line": 140,
+        "description": "At 320 px (below the contract viewports) the search input is about 70 px wide."
+      }
+    ],
+    "score_total": 28
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "label": "B",
+  "repo": "<lliki-benchmark>/scenario-b-with-lliki",
+  "machine": {
+    "cpu": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "ram": "14Gi",
+    "os": "Linux 7.3.10-1-omarchy",
+    "node": "v26.13.1",
+    "chromium": "Chromium 159.0.8154.112 Omarchy"
+  },
+  "buildMs": {
+    "runs": [
+      73.330585,
+      85.481542,
+      84.463043,
+      77.265177,
+      77.594619
+    ],
+    "median": 77.594619,
+    "max": 85.481542
+  },
+  "sizeKB": 44,
+  "fileCount": 3,
+  "loadMs": {
+    "runs": [
+      72.79999999701977,
+      37.400000005960464,
+      40.79999999701977,
+      38.900000005960464,
+      39.29999999701977
+    ],
+    "median": 39.29999999701977,
+    "max": 72.79999999701977
+  },
+  "search": {
+    "ledger": {
+      "expected": 15,
+      "shownSample": "15 matches",
+      "exact": true,
+      "runs": [
+        17.299999997019768,
+        6.799999997019768,
+        6.799999997019768,
+        7,
+        5.5
+      ],
+      "median": 6.799999997019768,
+      "max": 17.299999997019768,
+      "responded": 5
+    },
+    "retention": {
+      "expected": 6,
+      "shownSample": "6 matches",
+      "exact": true,
+      "runs": [
+        4.899999991059303,
+        4.299999997019768,
+        4.4000000059604645,
+        4,
+        4.200000002980232
+      ],
+      "median": 4.299999997019768,
+      "max": 4.899999991059303,
+      "responded": 5
+    },
+    "statement": {
+      "expected": 27,
+      "shownSample": "27 matches",
+      "exact": true,
+      "runs": [
+        7.5,
+        2.9000000059604645,
+        7.5,
+        8,
+        7.5
+      ],
+      "median": 7.5,
+      "max": 8,
+      "responded": 5
+    },
+    "reconcile": {
+      "expected": 6,
+      "shownSample": "7 matches",
+      "exact": false,
+      "runs": [
+        5.5,
+        4.899999991059303,
+        4.699999988079071,
+        5.0999999940395355,
+        4.5
+      ],
+      "median": 4.899999991059303,
+      "max": 5.5,
+      "responded": 5
+    },
+    "café": {
+      "expected": 3,
+      "shownSample": "3 matches",
+      "exact": true,
+      "runs": [
+        5,
+        3.7999999970197678,
+        3.4000000059604645,
+        3.5,
+        4
+      ],
+      "median": 3.7999999970197678,
+      "max": 5,
+      "responded": 5
+    },
+    "zzz-no-match": {
+      "expected": 0,
+      "shownSample": "0 matches",
+      "exact": true,
+      "runs": [
+        2.0999999940395355,
+        1.7999999970197678,
+        1.800000011920929,
+        1.7000000029802322,
+        1.9000000059604645
+      ],
+      "median": 1.800000011920929,
+      "max": 2.0999999940395355,
+      "responded": 5
+    }
+  },
+  "searchAccuracyPercent": 83.3,
+  "searchTimeMs": {
+    "medianOfMedians": 4.5999999940395355,
+    "maxOfAll": 17.299999997019768
+  }
+}

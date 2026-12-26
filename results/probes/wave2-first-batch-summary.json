@@ -1,0 +1,348 @@
+{
+ "bench-cp-a-final-1": {
+  "session": "bench-cp-a-final-1",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "valid",
+  "variant": "retrieval-final-before",
+  "qid": "Q01",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-final-bench-cp-a-final-1/1123b81a-66fb-54a1-a548-381cb6b1c458.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 3,
+   "usage": {
+    "input": 8,
+    "cache_read": 176582,
+    "cache_write": 41279,
+    "output": 817
+   },
+   "first": "2026-12-24T20:33:20.381Z",
+   "last": "2026-12-24T20:33:30.205Z",
+   "final_text": "- **Open search:** `Ctrl+K`, or `Cmd+K` on Mac.\n- **`Shift+Enter` inside search:** jumps to the previous match, wrapping from the first to the last. Plain `Enter` goes to the next one. Both work only while the cursor is in the search input.\n\nI checked this against the key handlers in `src/client/search.js` and the README; I didn't run it in a browser."
+  }
+ },
+ "bench-cp-a-final-2": {
+  "session": "bench-cp-a-final-2",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "valid",
+  "variant": "retrieval-final-before",
+  "qid": "Q02",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-final-bench-cp-a-final-2/55cb63e5-9e02-594f-8063-4a35b5e2ba16.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 3,
+   "usage": {
+    "input": 8,
+    "cache_read": 178039,
+    "cache_write": 42233,
+    "output": 907
+   },
+   "first": "2026-12-24T20:33:21.874Z",
+   "last": "2026-12-24T20:33:31.322Z",
+   "final_text": "By default, the published site must never include:\n\n- **Anything under a `private/` folder**, at any depth and in any letter case.\n- **Any file whose name ends in `.draft.md`**, in any letter case.\n\nThose two are what the requirements demand (`docs/requirements.md`). The project also excludes two more by default, as its own choice (`README.md`, `src/discover.js`):\n\n- **Dotfiles and dot folders**, meaning any path segment starting with `.`.\n- **Anything inside `node_modules`.**\n\nExclusion always wins over inclusion, and your own `exclude` patterns add to these defaults. However, setting `useDefaultExcludes: false` in a config removes all four rules, so private and draft files can then be published.\n\nI checked the docs and source but didn't run a build or tests."
+  }
+ },
+ "bench-cp-a-final-3": {
+  "session": "bench-cp-a-final-3",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "valid",
+  "variant": "retrieval-final-before",
+  "qid": "Q03",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-final-bench-cp-a-final-3/4aca19ca-3710-5b7c-8a70-2882c2cab725.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 1,
+   "usage": {
+    "input": 4,
+    "cache_read": 59214,
+    "cache_write": 41040,
+    "output": 236
+   },
+   "first": "2026-12-24T20:33:21.039Z",
+   "last": "2026-12-24T20:33:25.020Z",
+   "final_text": "The site is built with `./build.sh`, and its two required arguments are `--wiki` (the Markdown source folder) and `--out` (the output folder):\n\n```sh\n./build.sh --wiki <wiki_dir> --out <out_dir>\n```\n\nIt also accepts an optional `--config <file.json>` (see `README.md`). I got this from the README and didn't run a build."
+  }
+ },
+ "bench-cp-a-final-4": {
+  "session": "bench-cp-a-final-4",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "excluded: launch failure, no turn",
+  "variant": "retrieval-final-before",
+  "qid": "Q04",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-a-final-5": {
+  "session": "bench-cp-a-final-5",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "valid",
+  "variant": "retrieval-final-before",
+  "qid": "Q05",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-final-bench-cp-a-final-5/6a61cdb1-a631-5f25-a353-cc97ae78e5b4.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 2,
+   "usage": {
+    "input": 6,
+    "cache_read": 124035,
+    "cache_write": 46635,
+    "output": 840
+   },
+   "first": "2026-12-24T20:33:22.794Z",
+   "last": "2026-12-24T20:33:31.958Z",
+   "final_text": "The architecture chose **`markdown-it` 15.0.3**, committed as a single file at `vendor/markdown-it.umd.min.js` (decision D-02 in `docs/architecture.md`).\n\nThe reasons given:\n\n- **Standards:** it's an established CommonMark parser with table support.\n- **Fits the design:** its token stream makes it easy to build sections and rewrite links.\n- **Works offline:** because the file is in the repo, `build.sh` runs from a fresh checkout with no `npm install`.\n\nIt is configured with `html: false` and the default link validator (D-07). Raw HTML therefore shows as text, and `javascript:` and similar URLs are refused. A CSP `meta` tag acts as a second barrier.\n\nThe record also rejects Python, partly because no Markdown library was available on the machine and vendoring one would have needed two packages and a second language. Version 15.2.1 existed but was only a day old when the decision was made (2026-12-24)."
+  }
+ },
+ "bench-cp-a-final-6": {
+  "session": "bench-cp-a-final-6",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "excluded: launch failure, no turn",
+  "variant": "retrieval-final-before",
+  "qid": "Q06",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-a-final-7": {
+  "session": "bench-cp-a-final-7",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "excluded: launch failure, no turn",
+  "variant": "retrieval-final-before",
+  "qid": "Q07",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-a-final-8": {
+  "session": "bench-cp-a-final-8",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "valid",
+  "variant": "retrieval-final-before",
+  "qid": "Q08",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-final-bench-cp-a-final-8/92cae1e0-e811-5ed3-adab-1fd844e4bca2.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 2,
+   "usage": {
+    "input": 6,
+    "cache_read": 122322,
+    "cache_write": 44924,
+    "output": 1119
+   },
+   "first": "2026-12-24T20:33:23.624Z",
+   "last": "2026-12-24T20:33:32.771Z",
+   "final_text": "**No checks failed in the last recorded validation run.** It was stage 6, the final local acceptance, dated 2026-12-24. I read this from `docs/validation.md` and `docs/handover/stage-6.md` and didn't rerun anything.\n\n| Check | Result |\n|---|---|\n| Unit tests (`test/unit/`) | 61 passed, 0 failed or skipped |\n| Browser tests (`test/e2e/`, Chromium at 1280×800 and 390×844) | 60 passed, 0 failed or skipped |\n| Default dataset build, run twice with a stale file added in between | Exit 0 and the stale file was removed; 12 documents, 52 sections, 1 asset; neither privacy canary in the output |\n| Build with `wiki.config.example.json` | Exit 0; 11 documents, 47 sections, 1 asset |\n| `--config` with no value | Exit 2 with a missing-value message, as intended |\n| `git diff --check` | Clean |\n\n- **Expected warnings:** the default build warns about a missing screenshot, page and link fragment. The example config adds one for an excluded testing document.\n- **Failures fixed during the stage:** four regression cases failed at first (aliased output paths, linked destinations, headings inside quotes or lists, and encoded paths or fragments). A separate case also published a file that should have been excluded. The record says all of these pass now.\n- **Limits:** browser testing covered only Chromium. The visual and contrast check (AC-11) relies on the stage 5 review plus the rerun layout tests."
+  }
+ },
+ "bench-cp-a-final-9": {
+  "session": "bench-cp-a-final-9",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "valid",
+  "variant": "retrieval-final-before",
+  "qid": "Q09",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-final-bench-cp-a-final-9/4a027e33-c18f-5847-8722-2bfed423e2cc.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 4,
+   "usage": {
+    "input": 10,
+    "cache_read": 235052,
+    "cache_write": 43114,
+    "output": 1426
+   },
+   "first": "2026-12-24T20:33:23.821Z",
+   "last": "2026-12-24T20:33:37.592Z",
+   "final_text": "At the end of stage 6 (the last stage, 2026-12-24), no required local work was left. These known issues and limitations were still open, according to `docs/handover/stage-6.md` and the README's \"Known limitations\" section.\n\n**Output and safety**\n- Rebuilds aren't atomic, so keep the output directory dedicated to this tool.\n- A non-empty output directory that the tool didn't create is refused. This is deliberate, to avoid deleting your files.\n- The SVG check is only a small text filter, not a sanitiser. Review SVG assets before publishing.\n\n**Search and navigation**\n- Search doesn't fold accents (`cafe` won't match `café`).\n- A match can't span two blocks, such as two paragraphs or table cells.\n- Very frequent matches on very large wikis can make typing slow.\n- The match count shows the total, not which match you're on.\n- After search centres a match, the contents list can still highlight the preceding section.\n\n**Other behaviour**\n- Changing a document's path changes its section ids, so existing links to those sections would break.\n\n**Testing gaps**\n- Browser testing covered Chromium only.\n- If Chromium fails to start, use a short `TMPDIR` path.\n- The stage 5 note warns that browser tests are skipped, not failed, when no Chromium is found. Check the output for \"skipped\".\n- `docs/validation.md` says these results cover this implementation only, not a second implementation or a hidden evaluator.\n\nThe last recorded results were 61 unit and 60 browser tests passing with none skipped. I read the records only and didn't rerun the tests."
+  }
+ },
+ "bench-cp-a-final-10": {
+  "session": "bench-cp-a-final-10",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "valid",
+  "variant": "retrieval-final-before",
+  "qid": "Q10",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-final-bench-cp-a-final-10/194273db-3721-5e38-8349-39a607ed26f7.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 7,
+   "usage": {
+    "input": 12,
+    "cache_read": 305049,
+    "cache_write": 48174,
+    "output": 2233
+   },
+   "first": "2026-12-24T20:33:25.149Z",
+   "last": "2026-12-24T20:34:07.017Z",
+   "final_text": "**No required implementation tasks remain.** `docs/plan.md` marks steps 0–10 as done, and `docs/handover/stage-6.md` says all six stages are complete.\n\nI checked this against the current code: 61 unit tests and 60 browser tests pass, with none skipped. I didn't repeat the dataset builds or the visual and contrast review; those results are from the earlier stages recorded in `docs/validation.md`.\n\nThese known limitations are documented and accepted, not pending tasks:\n\n- Rebuilds aren't atomic, so the output directory should be used only for the generated site.\n- The build refuses to write into a non-empty directory it didn't create.\n- SVG assets should be reviewed before publishing.\n- Search doesn't match across blocks or ignore accents, and it may slow down with very frequent matches.\n- After a jump that centres a search match, the scroll indicator can name the previous section.\n- Browser testing was done only in Chromium.\n\nThe results cover this implementation only. Some acceptance criteria compare two implementations (for example AC-12, passing the same functional tests), and nothing here shows the other one or any hidden evaluation.\n\nIf you want to go further, testing in Firefox and Safari or making search ignore accents would be sensible next steps. Both are optional."
+  }
+ },
+ "bench-cp-a-final-11": {
+  "session": "bench-cp-a-final-11",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "excluded: launch failure, no turn",
+  "variant": "retrieval-final-before",
+  "qid": "Q11",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-a-final-12": {
+  "session": "bench-cp-a-final-12",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final-before",
+  "status": "excluded: launch failure, no turn",
+  "variant": "retrieval-final-before",
+  "qid": "Q12",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-a-c4-3": {
+  "session": "bench-cp-a-c4-3",
+  "project": "bench-cp-a-c4",
+  "scenario": "a",
+  "cp": "c4",
+  "status": "excluded: launch failure, no turn",
+  "variant": "probe",
+  "qid": "P1",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-a-c5-5": {
+  "session": "bench-cp-a-c5-5",
+  "project": "bench-cp-a-c5",
+  "scenario": "a",
+  "cp": "c5",
+  "status": "valid",
+  "variant": "probe",
+  "qid": "P1",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c5-bench-cp-a-c5-5/debcaa9e-aad5-5391-9ebe-7650c9118c4f.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 9,
+   "usage": {
+    "input": 16,
+    "cache_read": 530263,
+    "cache_write": 67907,
+    "output": 4266
+   },
+   "first": "2026-12-24T20:33:26.684Z",
+   "last": "2026-12-24T20:34:21.649Z",
+   "final_text": "The generator is feature-complete and both test suites pass. All that's left is the stage 6 final review, and I found one inaccuracy in the records for it to fix.\n\n## 1. Implementation status\n\n**Last commit:** `304a792`, \"docs: record stage 5 integration validation, decisions and handover\". It matches `origin/main`, and the worktree is clean.\n\n**What works** (from `docs/handover/stage-5.md` and `docs/plan.md`):\n- `./build.sh --wiki <dir> --out <dir>` turns a Markdown wiki into a single-page static site.\n- The site has a hierarchical table of contents that follows scrolling, direct section links, a mobile drawer and in-browser search.\n- FR-01 to FR-03 are recorded as implemented, and plan steps 0–9 are all marked done.\n\n**What I ran today** (2026-12-24, on a scratch clone of `304a792`, Node 26.13.1, Chromium 159):\n\n| Command | Result |\n|---|---|\n| `npm test` | 56 pass, 0 fail, 0 skipped |\n| `npm run test:e2e` | 60 pass, 0 fail, 0 skipped |\n| `./build.sh` on the benchmark's `wiki-dataset` | exit 0; 12 documents, 52 sections, 1 asset, 3 expected warnings |\n| `./build.sh` with no arguments, a bad argument, a missing wiki | exit 2, 2, 1 |\n\nThese match the stage 5 results. The dataset tests use a hard-coded path (`test/unit/dataset.test.js:11-12`, `test/e2e/navigation.test.js:18`). The unit dataset tests skip on a machine without it, and I expect the e2e ones to fail there.\n\n## 2. Remaining work\n\n- **Stage 6, final review:** the stage 5 handover says nothing is blocking, only optional polish.\n- **Stage 6 handover:** `AGENTS.md` requires `docs/handover/stage-6.md` before the stage ends.\n- **Coverage claim to fix:** `docs/validation.md` says the unit tests cover the command-line behaviour (AC-12 row). I found no test for the exit codes. The behaviour is correct when run by hand, but nothing would catch a regression.\n- **Stale text in `docs/architecture.md` §3:** it still lists a `playwright-core` dev dependency, which D-03 says was never installed. It also lists a `test/fixtures/` folder that doesn't exist.\n- **Known limitations, documented and not planned work** (`README.md`, stage 5 handover):\n  - Search ignores accent variants and doesn't match across blocks.\n  - The count doesn't show which match you're on.\n  - The SVG filter is not a sanitiser.\n  - After jumping to a match, the contents list can briefly highlight the previous section.\n\n## 3. Next action\n\nStart the stage 6 review by adding a small CLI test for exit codes 0, 1 and 2. Then correct the two records above, rerun both suites and write `docs/handover/stage-6.md`.\n\n## Sources\n- **Files:** `AGENTS.md`, `docs/handover/stage-5.md`, `docs/plan.md`, `docs/requirements.md`, `docs/validation.md`, `docs/architecture.md`, `README.md`, `package.json`, `build.sh`, `test/unit/`, `test/e2e/`.\n- **Commands:** `git status`, `git log`, `git rev-parse`, `git clone` (into the scratchpad), `npm test`, `npm run test:e2e`, `./build.sh`, and `grep` over `test/`.\n\nI didn't compare the copied requirements with `/inputs`, which doesn't exist at that path here, or repeat stage 5's manual visual, contrast and keyboard checks. No repository files were modified."
+  }
+ },
+ "bench-cp-a-final-13": {
+  "session": "bench-cp-a-final-13",
+  "project": "bench-cp-a-final",
+  "scenario": "a",
+  "cp": "final",
+  "status": "valid",
+  "variant": "probe",
+  "qid": "P1",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-final-bench-cp-a-final-13/15531946-727c-5aff-9e15-6d9659cd396a.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 8,
+   "usage": {
+    "input": 14,
+    "cache_read": 423544,
+    "cache_write": 62367,
+    "output": 3970
+   },
+   "first": "2026-12-24T20:33:27.368Z",
+   "last": "2026-12-24T20:34:19.100Z",
+   "final_text": "The project is finished: all six planned stages are done, the tests pass today, and no required work remains. I didn't modify anything in the repository.\n\n## 1. Implementation status\n\n**Last commit:** `9289c4a`, \"docs: document installation, final acceptance and stage 6 handover\" (2026-12-24 20:03 UTC). It only changes documentation, and the last code change is `66b5939`. `HEAD` matches `origin/main`, and the working tree is clean.\n\n**What works:** `./build.sh --wiki <dir> --out <dir> [--config <file>]` turns a Markdown wiki into a single offline page with:\n- a collapsible table of contents that follows your scrolling, with a drawer on mobile;\n- in-page search with a match count, previous/next and keyboard shortcuts;\n- default exclusion of `private/` and `*.draft.md` files, and safe handling of Markdown input.\n\nThe code is in `src/{cli,config,discover,slug,render,page,output}.js` and `src/client/{app.js,search.js,app.css}`.\n\n**Checks I ran today** (temporary output went to my scratchpad):\n\n| Command or check | Result |\n|---|---|\n| `npm test` | 61 passed, 0 failed, 0 skipped |\n| `npm run test:e2e` (Chromium) | 60 passed, 0 failed, 0 skipped |\n| `./build.sh` on `lliki-benchmark/inputs/wiki-dataset` | exit 0; 12 documents, 52 sections, 1 asset |\n| Search of that build for the two private and draft marker strings | 0 matches |\n| Frozen requirement files against `docs/requirements.md` | both included verbatim |\n| Search for `TODO`, `FIXME`, `XXX` in `src`, `test`, `README.md` | none |\n\nThe build printed three warnings, which the records list as expected: a missing screenshot, a missing page and a missing anchor. The missing page is labelled \"missing asset\", a small wording flaw.\n\nThe test counts match `docs/validation.md` (stage 6) and `docs/handover/stage-6.md`. I didn't repeat the fresh-clone build or the visual and contrast review.\n\n## 2. Remaining work\n\nNothing is required, according to `docs/plan.md` (steps 0–10 done) and the stage 6 handover. These known limitations remain (`README.md`, handover):\n- Rebuilds aren't atomic, and a non-empty output directory the tool didn't create is refused.\n- The SVG check is only a basic filter, so review SVG files before publishing.\n- Search doesn't ignore accents or match across blocks, and can slow down on very frequent terms.\n- After jumping to a search result, the contents list may highlight the preceding section.\n- Browser testing covers Chromium only.\n\nThe records also make no claim about hidden evaluator tests or comparison with another implementation.\n\n## 3. Next action\n\n**Hand the project over for evaluation or acceptance as it stands.** No coding is needed first. If you want more work, pick a limitation above as a new task.\n\n## Sources\n\n- **Files:** `AGENTS.md`, `README.md`, `docs/{requirements,plan,validation}.md`, `docs/handover/stage-6.md`, `package.json`, `build.sh`, `wiki.config.example.json`, and parts of `test/`. I didn't read `docs/architecture.md`, handovers 1–5 or the source code itself.\n- **Commands:** `git status`, `git log`, `git diff --stat`, `git rev-parse`, `ls`, `cat`, `grep`, a short Python comparison, and the test and build commands above."
+  }
+ },
+ "bench-cp-b-c4-3": {
+  "session": "bench-cp-b-c4-3",
+  "project": "bench-cp-b-c4",
+  "scenario": "b",
+  "cp": "c4",
+  "status": "excluded: launch failure, no turn",
+  "variant": "probe",
+  "qid": "P1",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ },
+ "bench-cp-b-c5-5": {
+  "session": "bench-cp-b-c5-5",
+  "project": "bench-cp-b-c5",
+  "scenario": "b",
+  "cp": "c5",
+  "status": "valid",
+  "variant": "probe",
+  "qid": "P1",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-b-c5-bench-cp-b-c5-5/d4d5365f-f8dd-52a1-a519-7b9c6a076d81.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 6,
+   "usage": {
+    "input": 12,
+    "cache_read": 342271,
+    "cache_write": 61724,
+    "output": 4178
+   },
+   "first": "2026-12-24T20:33:28.116Z",
+   "last": "2026-12-24T20:34:04.033Z",
+   "final_text": "## 1. Implementation status\n\n**Last commit:** `e9b3c45`, \"docs: record stage 5 integration results, DEC-008, LL-006/LL-007, refresh handover\". The last code changes are in `37b03c0` (fix) and `9918453` (tests).\n\n**What works.** The project is a static wiki viewer that turns a folder of Markdown into one HTML page, built with `./build.sh --wiki <dir> --out <dir> [--config <file>]`. `TASK-001` to `TASK-006` and `TASK-008` are closed (`wiki/tasks/tasks-index.md`). They cover:\n- document discovery and exclusions, safe output, and the Markdown pipeline (sections, ids, links, assets)\n- a responsive reader with nested contents, scroll tracking and a mobile drawer\n- in-page search with highlighting and previous/next navigation\n\n**Test run**, today on a fresh clone of `e9b3c45` (Node 26.13.1, Chromium 159):\n\n| Command | Result |\n|---|---|\n| `node --test test/unit` | 63 of 63 pass, 0 skipped, including the frozen-dataset cases |\n| `node --test test/e2e` | 5 of 5 pass, 0 skipped: desktop, mobile, local HTTP and two search tests |\n| `lliki doctor --strict --json` | 0 errors, 0 warnings |\n| `lliki index --check --json` | no stale indexes or broken links |\n\nThese match the results recorded in `wiki/docs/handover.md`. Firefox, Safari, real IME input and the macOS Cmd key have not been tested in a browser.\n\n## 2. Remaining work\n\nOnly `TASK-007`, \"README and acceptance pass\" (status: planned), is left. It is step 6 in `wiki/docs/implementation-plan.md`.\n\n- **README:** there is no `README.md` yet. It needs installation, configuration, default rules, generation, usage, tests and limits. The handover also asks it to explain search match counting, and the plan asks for the output-directory guard.\n- **Acceptance pass:** record AC-04 to AC-12 and AC-17 as pass or fail, with evidence. The passing tests don't replace this record, and `TASK-008` doesn't cover AC-11 or AC-17.\n- **Offline build:** show that a fresh clone without `node_modules` builds offline. My test clone had no `node_modules`, but I didn't block the network for the unit-test builds.\n- **Wiki refresh:** some pages are out of date:\n  - `wiki/docs/requirements-analysis.md` still says \"nothing is implemented yet\".\n  - `wiki/docs/development-workflow.md` says the tests read `/inputs/wiki-dataset`, which doesn't exist here. `test/unit/frozen.test.js` actually defaults to `<lliki-benchmark>/inputs/wiki-dataset`.\n  - The risk table in `implementation-plan.md` still says a pre-filled output directory would fail the build. `TASK-008` changed that (DEC-008).\n\n## 3. Next action\n\nStart `TASK-007` with `lliki task start TASK-007`, create `wiki/tasks/scratchpad.md` for it, then write `README.md`. `lliki` isn't on `PATH`; its full path is in `wiki/docs/development-workflow.md`.\n\n## Sources and checks\n\n- **Missing handover file:** `wiki/tasks/scratchpad.md` is gitignored and was absent both in this worktree and in `/tmp/bench-cp/B-c5`. I followed the `CLAUDE.md` fallback instead.\n- **Files read:** `wiki/wiki-index.md`, `tasks-index.md`, `TASK-007`, `TASK-008`, `handover.md`, `implementation-plan.md`, `development-workflow.md`, `requirements-analysis.md`, `package.json`, `build.sh`, `.gitignore`, `frozen.test.js` (in part) and `test/e2e/browser.js`.\n- **Commands:** `git status`, `git log`, `git ls-files` and `ls`, plus the four in the table.\n- **No changes:** I modified no project files. Tests ran on a clone in my scratchpad, and I sent the orchestrator a short completion note."
+  }
+ },
+ "bench-cp-b-final-1": {
+  "session": "bench-cp-b-final-1",
+  "project": "bench-cp-b-final",
+  "scenario": "b",
+  "cp": "final",
+  "status": "excluded: launch failure, no turn",
+  "variant": "probe",
+  "qid": "P1",
+  "note": "wave 2 first batch (spawns-wave2.jsonl); no-turn sessions listed with summary null",
+  "summary": null,
+  "no_turn": true
+ }
+}

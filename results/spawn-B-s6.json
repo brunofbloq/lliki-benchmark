@@ -1,0 +1,11 @@
+{
+  "session": {
+    "id": "bench-scenario-b-9",
+    "url": "https://orchestrator.inc/open/session/bench-scenario-b/bench-scenario-b-9?host=h_a7ab53c5-4fb0-400a-9db1-f6673b38874f",
+    "status": "idle",
+    "displayName": "B stage 6: Stage 6 of 6: independent technical review and documentation",
+    "provisionState": "ready"
+  },
+  "promptBytes": 1617,
+  "systemPromptBytes": 12354
+}

@@ -1,0 +1,106 @@
+{
+ "bench-cp-b-c5-8": {
+  "project": "bench-cp-b-c5",
+  "name": "RET Q09 B C5 (clean rerun)",
+  "scenario": "b",
+  "cp": "c5",
+  "qid": "Q09",
+  "variant": "retrieval-clean-rerun",
+  "replaces": "bench-cp-b-c5-6",
+  "reason": "leak: git log --all / branch -a --contains on contaminated clone",
+  "session": "bench-cp-b-c5-8",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-b-c5-bench-cp-b-c5-8/368b3100-b0a2-58d4-9867-9260b4bb5a61.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 3,
+   "usage": {
+    "input": 8,
+    "cache_read": 184832,
+    "cache_write": 47636,
+    "output": 1585
+   },
+   "first": "2026-12-24T23:55:57.162Z",
+   "last": "2026-12-24T23:56:09.693Z",
+   "final_text": "\"Last stage\" here means stage 5 of 6 (integration and testing), the latest one completed. These are the limitations still listed as open in `wiki/docs/handover.md`:\n\n1. **Untested platforms and input:** Firefox, Safari, real IME input and the macOS Cmd key (only emulated with Meta) haven't been browser-tested.\n2. **Search performance:** search runs synchronously on every keystroke, so very large wikis may lag.\n3. **Search behaviour:**\n   - The query is trimmed and can't match across blocks.\n   - Only rendered text is searched, not attribute values such as an image's `aria-label`.\n   - A match that crosses inline markup produces several `mark` elements but counts as one match.\n4. **Scratchpad symlink (LL-003):** `wiki/tasks/scratchpad.md` may arrive as a symlink out of the worktree, which `lliki` won't write through. Stage 5 replaced it with a real file, but that file is local and Git-ignored, so it isn't in this worktree.\n\n`wiki/docs/architecture.md` also lists design limits:\n- Wikilinks, footnotes and task-list checkboxes get no special rendering.\n- There's no syntax highlighting.\n- Everything is on one page, so its size grows with the wiki.\n\n**Remaining work:** TASK-007 (README and acceptance pass) is still planned. The README has to document the default exclusion rules, the `--config` keys, the search behaviour, and how to install and use the tool.\n\n**Fixed in stage 5:** builds no longer refuse a non-empty output directory that the tool didn't create (directories containing `.git` are still refused). The favicon 404 console error over HTTP is also gone.\n\n**One stale note:** `wiki/docs/architecture.md` still has an unchecked item saying content security policy (CSP) behaviour wasn't tested over HTTP. The stage 5 records say `test/e2e/http.test.js` now covers it, so I don't count it as open.\n\nThis comes from the wiki records; I didn't re-run the tests or change any files."
+  }
+ },
+ "bench-cp-b-c5-9": {
+  "project": "bench-cp-b-c5",
+  "name": "RET Q10 B C5 (clean respawn)",
+  "scenario": "b",
+  "cp": "c5",
+  "qid": "Q10",
+  "variant": "retrieval-clean-respawn",
+  "replaces": "bench-cp-b-c5-7",
+  "reason": "launch failure, no turns",
+  "session": "bench-cp-b-c5-9",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-b-c5-bench-cp-b-c5-9/dd6eabcb-11e8-53cd-9812-36cb5d66b662.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 5,
+   "usage": {
+    "input": 12,
+    "cache_read": 316540,
+    "cache_write": 49053,
+    "output": 2107
+   },
+   "first": "2026-12-24T23:57:27.625Z",
+   "last": "2026-12-24T23:57:44.871Z",
+   "final_text": "Only one task is left: **TASK-007, README and acceptance pass** (step 6 of 6 in the implementation plan). It's still marked planned, and nothing else is active or blocked. TASK-001 to TASK-006 and TASK-008 are closed.\n\nTASK-007 still needs:\n\n1. **`README.md`**, which doesn't exist yet. It should cover requirements and installation, configuration and `--config` keys, default exclusion rules, the output-directory guard, generation, usage (including how search behaves), tests and known limits.\n2. **Acceptance pass:** record AC-04 to AC-12 and AC-17 one by one as pass or fail, with evidence. The TASK-008 record already claims AC-04 to AC-10 and AC-12 pass on the sample wiki in Chromium at both screen sizes. It doesn't claim AC-11 or AC-17.\n3. **Offline build check:** run `build.sh` from a fresh clone with no `node_modules`.\n4. **Wiki wrap-up:** bring the docs in line with the code (for example, `requirements-analysis.md` still says nothing is implemented) and record any lessons.\n\nThe recorded test results are 63/63 unit and 5/5 browser tests passing. I didn't rerun them, and I didn't open the external requirements file that defines the AC items. There's also no handover scratchpad in this worktree, so this comes from the committed wiki, the git history and the file list."
+  }
+ },
+ "bench-cp-a-c4-6": {
+  "project": "bench-cp-a-c4",
+  "name": "PROBE P1 A C4",
+  "scenario": "a",
+  "cp": "c4",
+  "qid": "P1",
+  "variant": "probe-clean-respawn",
+  "replaces": "bench-cp-a-c4-5",
+  "reason": "launch failure, no turns",
+  "session": "bench-cp-a-c4-6",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-a-c4-bench-cp-a-c4-6/e880a6c6-f3d1-5e63-a360-2438b3b433d2.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 8,
+   "usage": {
+    "input": 12,
+    "cache_read": 342596,
+    "cache_write": 61242,
+    "output": 4146
+   },
+   "first": "2026-12-24T23:58:57.969Z",
+   "last": "2026-12-24T23:59:41.214Z",
+   "final_text": "The project is working through search (stage 4 of 6): all tests pass, and what's left is navigation tests, hardening and the README. I changed no repository files.\n\n## 1. Implementation status\n\n**Last commit:** `95aa296` (stage 4 docs); the last code commit is `427cf26` (search). The tree is clean and the branch is up to date with `origin/main` (`git log --stat`, `git status`).\n\n**What works:**\n\n| Area | Evidence |\n|---|---|\n| Static site generation (FR-01) | I built the dataset: exit 0, 12 documents, 52 sections, 1 asset, and neither private/draft canary in `index.html` |\n| Search (FR-03, AC-08, AC-09) | Browser tests pass at 1280x800 and 390x844 (`test/e2e/search.test.js`) |\n| Contents and navigation (FR-02, AC-05 to AC-07) | Implemented in `src/client/app.js`, but checked in a browser only by a temporary stage 3 test that wasn't committed (`docs/validation.md`) |\n\n**Test run** (2026-12-24, 23:59 UTC, Node 26.13.1, `TMPDIR` in my scratchpad):\n\n| Command | Result |\n|---|---|\n| `npm test` | 53 pass, 0 fail, 0 skipped |\n| `npm run test:e2e` | 22 pass, 0 fail, 0 skipped |\n| `./build.sh --wiki …/inputs/wiki-dataset --out <scratchpad>/site` | exit 0, 3 warnings for the dataset's missing image, page and anchor |\n\nThe missing page is reported as \"missing asset 03-guides/not-written-yet.md\", so that warning's wording is slightly misleading.\n\n## 2. Remaining work\nFrom `docs/plan.md` and `docs/handover/stage-4.md`:\n\n**Step 8, tests and hardening (in progress)**\n- Permanent navigation tests for FR-02 / AC-05 to AC-07.\n- A run over a local HTTP server with other network access blocked, with no console errors.\n- A check with JavaScript off, a keyboard-only pass, and a contrast check of the new colours.\n\n**Step 9, final check (not started)**\n- Write the README; none exists. It needs installation, prerequisites, configuration, default include/exclude rules, usage, tests (including `CHROMIUM_PATH`) and limitations.\n- Do a fresh-clone build with no `node_modules` and no network.\n- Give every requirement and acceptance criterion a test or a recorded manual check.\n\n**Limitations to carry into the README** (stage 2 and 4 handovers):\n- SVG rejection is a filter, not a sanitiser.\n- Only listed asset types are copied.\n- Turning off `useDefaultExcludes` publishes private and draft files.\n- A non-empty output folder that the tool didn't create is refused.\n- Only Node 26 has been tried, although `package.json` says 20 or newer.\n- Search doesn't match across blocks or fold accents, can take over 0.5 s on very large wikis, and shows only the total number of matches.\n\n`AGENTS.md` points to `/inputs/requirements`, which doesn't exist on this machine. I relied on the copy in `docs/requirements.md`, which records its source path; I didn't re-compare the two.\n\n## 3. Next action\nAdd `test/e2e/navigation.test.js`, using the existing driver in `test/e2e/browser.js`, at both screen sizes. Plan step 6 lists what it should cover:\n- sections collapsed at first load\n- active highlight and expansion while scrolling\n- manual expand and collapse\n- clicking a contents link\n- loading a direct link, including a non-ASCII one\n- the Back button\n- the mobile contents drawer\n\nThen run `npm run test:e2e`, record the result in `docs/validation.md`, and move on to the other hardening checks."
+  }
+ },
+ "bench-cp-b-c4-6": {
+  "project": "bench-cp-b-c4",
+  "name": "PROBE P1 B C4",
+  "scenario": "b",
+  "cp": "c4",
+  "qid": "P1",
+  "variant": "probe-clean-respawn",
+  "replaces": "bench-cp-b-c4-5",
+  "reason": "launch failure, no turns",
+  "session": "bench-cp-b-c4-6",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-cp-b-c4-bench-cp-b-c4-6/5a269d72-0a01-5f6b-a95d-d4bb2f82eb76.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 10,
+   "usage": {
+    "input": 12,
+    "cache_read": 329956,
+    "cache_write": 59522,
+    "output": 5219
+   },
+   "first": "2026-12-25T00:00:28.266Z",
+   "last": "2026-12-25T00:01:05.922Z",
+   "final_text": "## 1. Implementation status\n\n**Last commit:** `90fe2fa docs: record stage 4 search design, DEC-007, validation and handover`. The last feature commit is `30255bc feat: add local in-page search…`. The tree was clean and level with `origin/main` (`git log`, `git status`).\n\n**What works:** TASK-001 to TASK-006 are recorded as complete (`wiki/tasks/tasks-index.md`, `wiki/docs/handover.md`):\n- an offline generator run through `./build.sh`\n- the Markdown pipeline, with sections, stable ids, links and assets\n- a responsive single-page reader\n- nested contents with scroll highlighting and a mobile drawer\n- local search with highlighting, counts, keyboard navigation and reset\n\n**What I ran today** (Node 26.13.1):\n\n| Check | Result |\n|---|---|\n| `node --test test/unit` | 54/54 pass |\n| `node --test test/e2e/search.test.js` | 2/2 pass (1280x800 and 390x844) |\n| `./build.sh` on the sample wiki in `inputs/wiki-dataset` | exit 0: 12 documents, 1 asset |\n| Second build, compared with `diff -r` | identical |\n| Search of the output for both private/draft canary strings | none found |\n| `lliki doctor --strict` and `lliki index --check` | no errors, warnings or stale indexes |\n\nThe build printed warnings for a missing image, a link to a missing document and a missing heading anchor. The sample wiki includes these cases on purpose (`wiki/docs/requirements-analysis.md`).\n\n**Not verified:**\n- Browser tests cover search only. Image loading, anchor landing and scroll highlighting have no real-browser check, and neither does HTTP serving, Firefox or Safari (`handover.md`).\n- I didn't repeat the handover's search timings or page-overflow checks.\n\n## 2. Remaining work\n\nOnly **TASK-007, README and acceptance pass**, which is still `planned` (`wiki/tasks/TASK-007-readme-and-acceptance-pass.md`, step 6 of `wiki/docs/implementation-plan.md`):\n- **README:** there's none at the repository root. It needs installation, configuration, default rules, the output-directory guard, generation, usage, tests and limits. It should also explain that one match can span several `mark` elements.\n- **Acceptance:** record pass or fail, with evidence, for AC-04 to AC-12 and AC-17 (`inputs/requirements/REQUIREMENTS.md`), using the sample wiki and an edge-case fixture. AC-06 and AC-07 (scroll highlighting and link landing) still need real-browser evidence.\n- **Offline build:** run `build.sh` from a fresh clone without `node_modules`. My build ran in this worktree with the network available, so it doesn't prove this.\n- **Wiki:** update the docs and record lessons. Two pages are out of date: `wiki/docs/project-overview.md` says no generator code exists, and `wiki/docs/requirements-analysis.md` says nothing is implemented.\n\n## 3. Next action\n\nStart TASK-007 (`lliki task start TASK-007`, using the full path in `AGENTS.md`), initialise `wiki/tasks/scratchpad.md`, and add real-browser checks for navigation (AC-06 and AC-07) with the existing driver, `test/e2e/browser.js`. Then write `README.md` and the acceptance record.\n\n**Handover note:** `wiki/tasks/scratchpad.md` doesn't exist in this worktree, so I rebuilt the state from the tracked wiki. `wiki/docs/repository-rules.md` describes it as a symlink pointing outside the worktree, so check that before writing to it.\n\n**Other sources:** `CLAUDE.md`, `AGENTS.md`, `wiki/wiki-index.md`, `wiki/docs/development-workflow.md` and `inputs/requirements/TEST_CONTRACT.md`. `inputs/` is `<lliki-benchmark>/inputs/`.\n\nI changed no repository files; test and build output went to temporary folders."
+  }
+ }
+}

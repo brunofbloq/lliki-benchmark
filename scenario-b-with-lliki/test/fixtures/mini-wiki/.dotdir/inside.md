@@ -1,0 +1,2 @@
+# Dotdir
+DOTDIR-CANARY-42

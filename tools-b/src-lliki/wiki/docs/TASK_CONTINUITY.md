@@ -1,0 +1,325 @@
+# Context Export, Task Lifecycle and Task Evidence
+
+Contract for `lliki context` (export), `lliki task ...` and
+`lliki task evidence ...` (LLIKI-073, roadmap features F10, F12 and F15).
+Decisions: [[decisions|DEC-029 to DEC-032]]. WP07 and external tooling build on
+the exit codes and JSON shapes below; every JSON document carries
+`schema_version` (currently 1). `task` is an alias of `tasks`; every existing
+`tasks` form (`tasks`, `tasks new`, `tasks counter`, `tasks -n`) is unchanged.
+
+## Context export (F10)
+
+```text
+lliki context                                   # routing view, unchanged (--json too)
+lliki context --task TASK-042 [--format markdown|json] [--max-tokens N]
+lliki context --task TASK-042 --include wiki/docs/old.md --include-stale
+lliki context --task TASK-042 --evidence-content --include-private
+lliki context --task TASK-042 --session /path/to/private/raw-session.jsonl
+lliki context --task TASK-042 --session /path/to/private/raw-session.jsonl -b <pointer>
+lliki context --format markdown > context.md    # active task from the scratchpad
+```
+
+The export mode starts when `--task`, `--format`, `--max-tokens`, `--include`,
+`--include-stale`, `--include-private`, `--session`, `-b` or `--evidence-content` is given. Output
+goes to stdout (Markdown by default; `--format json`, or `--json` in export
+mode). Without `--task` the scratchpad's active task is used; without either
+the export holds repository-level context and a warning. No timestamps, `\n`
+line ends and sorted ordering: the same repository snapshot and options always
+give identical output, whatever agent or platform runs it.
+
+Selection, in priority order (details: DEC-029):
+
+1. the task document;
+2. documents named with `--include` (repository path, `/` or `\`, or relative
+   to `wiki/`), and the raw session selected with `--session` (one `session`
+   item, labeled by basename only; see below);
+3. documents the task links to (`[[wikilinks]]`, Markdown links, backticked
+   paths) and decision/lesson ids it mentions (`DEC-012`, `LL-003`); linked
+   repository files outside `wiki/` are listed as references only;
+4. evidence references (shared; private only with `--include-private`);
+5. `AGENTS.md` and `CLAUDE.md`;
+6. up to four lexically ranked decision/lesson entries and four `docs`
+   documents (task title and tag terms; weights title 10, tags 6, path 5,
+   headings 4, body 1 up to 5; two distinct matching terms or one tag needed).
+
+Revision state (`knowledge.selection_policy`): `current` and `unspecified`
+documents are eligible; `revision-needed` is included with a warning; `stale`
+is excluded from automatic selection and reported under `omitted` (reason
+`stale`), but included with a warning when named with `--include` or when
+`--include-stale` is given. Documents are deduplicated by path (decision and
+lesson entries by path and id); `selection` lists every reason.
+
+Privacy: documents with `private: true`, `wiki/raw/` and private tasks are
+excluded by default and reported only as a count (`"reason": "private"`,
+`"path": null`), never by name; `--include-private` is for local use and the
+result must not be shared. A private task needs `--include-private`.
+Selecting `--session` is its own consent for that single file and does not
+require `--include-private`; it never includes private wiki documents or
+evidence, which still need `--include-private`. The local scratchpad and, where
+one exists, the task's saved handover snapshot are local content too: they only
+appear in the JSON `resume` object with `--include-private`.
+
+Selected raw session: `--session FILE` includes one existing regular local
+UTF-8 file verbatim, up to 64 MiB, as a single `session` item. `FILE` is a
+direct local path (absolute or relative to the working directory): parent
+traversal (`..`), leading `//`, colons (other than a leading drive letter on
+Windows), symlinks, junctions and non-regular files are refused, except that
+ordinary OS alias ancestors on the path to your home or temporary directory,
+and well-known OS alias roots (for example macOS `/var` -> `/private/var`,
+`/tmp` -> `/private/tmp` and `/etc` -> `/private/etc`), are resolved; every
+other link, including a sibling alias, one inside the repository, or the
+selected file itself, is refused. Directories, missing or unreadable files,
+empty or whitespace-only files, non-UTF-8 files, binary control characters and
+files over 64 MiB are also refused. A regular file inside the repository (for
+example an imported session under `wiki/raw/sessions/`) is allowed. The file is
+not parsed as an agent-specific session schema; text is not normalized (BOM,
+whitespace and line endings are preserved).
+
+`-b POINTER` is valid only with `--session` and selects the starting line;
+content from that line to EOF is included verbatim. Resolution precedence:
+first, treat `POINTER` as a literal case-sensitive prompt id, UUID or
+distinctive text and search lines for a line containing it. One matching line
+selects that line; several matching lines fail with an ambiguity error listing
+the 1-based candidate line numbers (the first 50 plus the total when there are
+more). Only when no line contains `POINTER` and
+`POINTER` is a valid 1-based line number within the file is that line used as
+the fallback. Otherwise the command fails with a clear error. Whole-file
+selection (no `-b`) is equivalent to starting at line 1.
+
+The item has `kind` `"session"`, `path` and `title` equal to the source
+basename only (never a directory or absolute path), `selection` `["session"]`,
+`visibility` `"private"`, `start_line` (1 without `-b`, else the selected
+line), empty `id` and `revision`, and verbatim `content`. Session exports skip
+the interactive update check, write no launch cache and make no network
+request. The export writes nothing to the wiki or shared learning. Source
+directories are never echoed.
+
+Budget: `--max-tokens` is an **estimate**, `ceil(characters / 4)` over Unicode
+characters (`0` = unlimited). The effective budget resolves as `--max-tokens`,
+then `LLIKI_CONTEXT_MAX_TOKENS`, then `context.max_tokens` in the user config,
+then the built-in 6000. It is stable and needs no
+dependency; it does not match any model's tokenizer. Items are added in
+priority order; the first oversized item is cut and marked truncated; items
+that do not fit are listed under `omitted` with reason `token-budget`.
+Evidence file text is included only with `--evidence-content` (UTF-8 text up
+to 64 KiB; others are reported with reason `not-text`). When `--session` is
+given, the session and every non-ranked item are mandatory and 400 estimated
+tokens are reserved for export overhead: no item is truncated or summarized,
+optional ranked entries are included only while they fit (others are reported
+under `omitted` with reason `token-budget`), and if the mandatory items plus
+the reserve exceed the budget the command exits `2` with no export and reports
+the estimated requirement. `--max-tokens 0` disables the budget.
+
+Exit codes: `0` success, `2` error (unknown or ambiguous task, private task
+without `--include-private`, invalid `--session` path or input, `-b` without
+`--session`, ambiguous or missing pointer, mandatory session context over
+budget, negative budget).
+
+JSON (`--format json`):
+
+```json
+{
+  "schema_version": 1,
+  "task": {"id": "", "title": "", "status": "active", "path": "wiki/tasks/x.md", "selected_by": "explicit|scratchpad"},
+  "options": {"max_tokens": 6000, "include": [], "include_stale": false, "include_private": false, "evidence_content": false},
+  "budget": {"max_tokens": 6000, "estimated_tokens": 0, "approximation": "ceil(characters / 4); ...", "truncated": false},
+  "items": [{"kind": "task|document|decision|lesson|instructions|evidence|session", "path": "", "title": "", "id": "",
+             "selection": ["task|explicit|linked|ranked|instructions|evidence-content|session"], "score": 0,
+             "revision": {"status": "unspecified", "reason": "", "last_reviewed": "", "updated": ""},
+             "warnings": [], "truncated": false, "tokens": 0, "content": ""}],
+  "references": {"files": [], "evidence": [{"path": "", "type": "general", "description": "", "visibility": "shared",
+                                            "available": true, "is_directory": false}]},
+  "omitted": [{"path": "", "kind": "", "id": "", "reason": "stale|token-budget|not-found|not-text|private", "detail": ""}],
+  "warnings": []
+}
+```
+
+`task` is `null` without a task; the `task` item also has `status`. A
+`session` item also has `visibility: "private"` and `start_line`, uses only the
+basename in `path`, and has an empty `revision` object and `id`.
+
+Two optional top-level objects are added only when relevant; without them the
+key set is exactly the one above. Order stays deterministic (the keys appear
+right after `task` and `options`):
+
+- `resume` (only with `--include-private` and only for the selected task):
+  `{"source": "scratchpad|handover", ...}`. `source` is `scratchpad` when the
+  scratchpad's active task is the selected task, with `path`
+  (`wiki/tasks/scratchpad.md`) and `active_task` (the task path); otherwise it
+  is `handover` when a saved local handover snapshot exists for the task, with
+  `saved_status` and `reason` when recorded. `summary` is the non-empty,
+  non-placeholder `## Current State` section and `next_action` the
+  non-empty, non-placeholder `## Next Action` section of that source; each key
+  is absent when its section is missing or `None.`/`- None.`. The key is absent
+  when the scratchpad is inactive, names another task, no handover exists, or
+  `--include-private` is not given; an unreadable handover file is ignored. No
+  local state path or date is included.
+- `session` (only with `--session`): `{"basename", "start_line", "pointer",
+  "whole_file"}`. `basename` is the session file name only (never a directory);
+  `start_line` is the first exported line; `pointer` echoes the `-b` value or is
+  `null` without `-b`; `whole_file` is `true` when the export starts at line 1
+  (no `-b`, or `-b` resolving to line 1). Existing `session` item fields are
+  unchanged.
+
+The Markdown export is unchanged: `resume` and `session` are JSON-only.
+
+```json
+"resume": {"source": "scratchpad", "path": "wiki/tasks/scratchpad.md", "active_task": "wiki/tasks/TASK-042.md",
+           "summary": "...", "next_action": "..."},
+"session": {"basename": "session.jsonl", "start_line": 2, "pointer": "PROMPT-2", "whole_file": false}
+```
+
+## Task lifecycle (F12)
+
+```text
+lliki task list [--status STATUS] [--json]
+lliki task show TASK [--json]
+lliki task start TASK [--reason TEXT] [--standby-current]
+lliki task standby [TASK] [--reason TEXT]
+lliki task block TASK [--reason TEXT]
+lliki task resume TASK [--standby-current]
+lliki task complete [TASK] [--result TEXT | --result-file FILE]
+                           [--validation TEXT | --validation-file FILE]
+lliki task reopen TASK [--standby-current]
+lliki task cancel TASK [--reason TEXT]
+```
+
+All commands take `--root`, `--json` and (except `list`/`show`) `--dry-run`.
+`TASK` is an id (case-insensitive), file stem or repository path; duplicate ids
+are reported as ambiguous. Only `standby` and `complete` may omit it, and only
+when the scratchpad names exactly one task.
+
+Statuses: `planned`, `active`, `standby`, `blocked`, `completed`, `cancelled`;
+the aliases `todo`, `backlog`, `in-progress`, `in_progress`, `done` and
+`canceled` stay readable and are never rewritten by a no-op.
+
+| command | allowed from | result |
+|---------|--------------|--------|
+| `start` | planned | active |
+| `resume` | standby, blocked | active |
+| `standby` | active, blocked | standby |
+| `block` | planned, active, standby | blocked |
+| `complete` | active, standby, blocked | completed |
+| `cancel` | planned, active, standby, blocked | cancelled |
+| `reopen` | completed, cancelled | active, planned |
+
+A repeat of an equivalent transition is a successful no-op (`reopen` of an
+open task too); a new `--reason` on a repeated `standby`/`block` only updates
+the reason. Any other combination is refused and nothing changes. An unknown
+`status` value is refused until it is corrected.
+
+Scratchpad and handover (DEC-030, DEC-031): the scratchpad names at most one
+task (`- **File:**` line under `## Task`). `start`, `resume` and `reopen`
+(to active) claim it and restore the task's saved handover when one exists;
+when another task owns the scratchpad they are refused unless
+`--standby-current` first suspends that task. `standby`, `block`, `complete`
+and `cancel` of the scratchpad's task save the scratchpad text as a local,
+task-scoped snapshot and then clear the designation (after `standby`/`block` a
+short recovery pointer stays in `## Current State`). Unsaved scratchpad content
+that belongs to no task is saved as an `orphan-*` snapshot before it is
+replaced. Snapshots live in `<git-common-dir>/lliki/handover/<task>.json`, or
+`.lliki-state/handover/` outside Git; they are never tracked.
+
+Task front matter: `status`, `updated`, optional `status_reason` (standby,
+blocked, cancelled with a reason) and `completed` (date). Body, other keys,
+comments and line endings are preserved; the write is atomic with a recovery
+backup. The tasks index gets a `Standby` group only while a standby task
+exists. `complete` records the human decision only: it never checks
+acceptance criteria, writes no validation text and warns when the task's
+Validation section is empty.
+
+`complete` can also record the task's concise summary in the same command.
+`--result`/`--result-file` writes the `Result` section and
+`--validation`/`--validation-file` writes `Validation`; each text option is
+mutually exclusive with its file option, and only `complete` accepts them.
+A section is found at any heading level (1-6, case-insensitive) outside fenced
+code and the front matter. An empty section (whitespace or HTML comments only)
+is filled under its existing heading; a missing section is appended at the end
+as `## Result` / `## Validation`. Content already identical to the supplied
+summary is an idempotent no-op. A section that already has different content is
+never overwritten: the command is refused (`summary-conflict`, exit 1) with
+nothing changed, so the summary can be edited or appended by hand. Missing,
+directory, empty, non-UTF-8 or oversized files and duplicate target headings
+exit 2 with nothing changed. `--dry-run` reports the same summary actions
+without writing. The supplied text is recorded, not verified:
+`validation_checked` stays `false` and the non-verification warning remains.
+Supplying `--validation`/`--validation-file` removes the "no recorded
+validation" warning for that completion.
+
+Exit codes: `0` success (also an idempotent repeat), `1` transition refused
+(nothing changed), `2` usage or environment error.
+
+`task list --json`: `{"schema_version", "filter", "count", "tasks": [{"id", "title", "status", "status_raw", "priority", "path", "private", "updated", "reason", "active"}]}`.
+`task show --json`: the same fields plus `allowed` (commands), `handover_available` and
+`evidence` (`shared`, `private`, `missing` counts). A transition returns:
+
+```json
+{"schema_version": 1, "ok": true, "command": "standby",
+ "task": {"id": "", "title": "", "path": ""}, "from": "active", "to": "standby",
+ "changed": true, "idempotent": false, "reason": null,
+ "scratchpad": {"action": "unchanged|claimed|restored|cleared", "active_task": null},
+ "handover": {"saved": false, "restored": false, "orphan_saved": false, "location": null},
+ "switched": {"standby": "TASK-001"}, "index": "refreshed", "dry_run": false,
+ "warnings": [], "validation_checked": false}
+```
+
+(`switched` only with `--standby-current`.) With a summary option, `complete`
+adds `"summary": {"result": {"action": "updated|appended|unchanged|conflict", "section": "Result"}}`
+(and/or `"validation"` for the Validation field) only for the supplied field(s);
+without summary options the `summary` key is absent. A refusal prints the same
+shape with `"ok": false`, `error` (`transition-not-allowed`,
+`another-task-active`, `unknown-status`, `summary-conflict`) and
+`error_message` to stdout in `--json` mode.
+
+## Task evidence (F15)
+
+```text
+lliki task evidence add TASK PATH [--type TYPE] [--description TEXT] [--shared] [--dry-run]
+lliki task evidence list TASK [--check] [--json]
+lliki task evidence remove TASK PATH [--dry-run]
+```
+
+Types: `validation`, `implementation`, `research`, `session`, `investigation`,
+`general` (default). `PATH` must be an existing file or directory inside the
+repository (`/` or `\`, relative or absolute); it is stored as a
+repository-relative `/` path. Symlinks, paths outside the repository and
+`.git` are refused. Descriptions are one line, at most 300 characters.
+
+- **Private** (default): stored only in local metadata
+  (`<git-common-dir>/lliki/evidence/<task>.json`), keyed by task id, never in a
+  tracked file, omitted from default exports.
+- **Shared** (`--shared`): a Markdown link relative to the task file in the
+  managed section below; a private task cannot have shared references. A
+  warning is printed when the file is not tracked by Git.
+
+```markdown
+<!-- lliki:managed:start id=task-evidence -->
+## Evidence
+
+- [wiki/raw/tests/results.log](../raw/tests/results.log) — validation: Integration test results
+<!-- lliki:managed:end id=task-evidence -->
+```
+
+A path is unique per task: repeating `add` succeeds without change (the first
+type and description are kept); the same path in the other visibility is
+refused. `remove` drops the reference only; the file is never created,
+modified, parsed or deleted, and a reference to a file that is already gone can
+still be removed. `list` marks missing files; `list --check` exits `1` when a
+referenced file is missing and `lliki doctor` warns `task-evidence-missing`
+for missing shared references. **Availability is not validation**: evidence
+contents are never evaluated and linking a file does not make a task validated.
+
+Exit codes: `0` success (also an idempotent repeat), `1` refused (other
+visibility, not linked) or `list --check` found missing files, `2` error.
+
+`list --json`: `{"schema_version", "ok", "command", "task": {"id", "path"}, "references": [{"path", "type", "description", "visibility", "available", "is_directory"}], "counts": {"total", "shared", "private", "missing"}, "note", "warnings"}`.
+`add`/`remove --json`: `ok`, `command`, `task`, `reference`, `changed`, `dry_run`,
+`duplicate` (add), `removed` and `visibility` (remove), `warnings`, `file_modified`
+(always `false`), `note`.
+
+## Verification status
+
+Tests: `tests/test_wp04_sessions.py`, `tests/test_wp05_context.py`,
+`tests/test_context_resume.py`, `tests/test_wp05_lifecycle.py`,
+`tests/test_wp05_evidence.py`. Real Python 3.9, Linux and macOS runs are left
+to the CI matrix.

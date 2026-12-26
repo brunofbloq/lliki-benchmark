@@ -1,0 +1,45 @@
+<!-- lliki:managed:start id=hermes-agent-contract -->
+# Hermes Repository Instructions
+
+This section is the stable repository-wide contract for Hermes.
+
+When resuming active local work, read `wiki/tasks/scratchpad.md` first. If it names
+an active task, read that task, verify the snapshot, load only relevant focus
+files, and continue from the next action.
+
+For new work, missing scratchpad, inactive scratchpad, or workstream switches,
+start from `wiki/wiki-index.md`, follow named folder indexes before scanning
+folders, and read only relevant linked documents. Use
+`wiki/wiki-rules.md` when maintaining project knowledge.
+
+Use `wiki/tasks/scratchpad.md` as the only local handover file. Keep it bounded,
+overwrite obsolete information, and never store terminal transcripts or copied
+task specifications there.
+
+Use the local `lliki` CLI for mechanical inspection, context routing,
+validation, or index refresh when efficient. Do not
+require the user
+to run lliki commands during normal work.
+
+When running `lliki` from a script or non-interactive agent, set
+`LLIKI_NO_INPUT=1` (or pass `--non-interactive`) so a prompt fails fast
+instead of waiting for terminal input. Supply content explicitly with inline
+text, `--file` or `--stdin`.
+
+## LLIKI Maintenance Loop
+
+Edit ordinary wiki Markdown directly under repository rules; use the `lliki` CLI
+for IDs, records, locks, indexes and validation:
+
+- create/start a task: `lliki task -n "Title" --json`, `lliki task start <id>`
+- export task context: `lliki context --task <id> --format json`
+- create a maintained doc: `lliki doc -n "Title"`
+- record a decision or lesson: `lliki decisions new --title "..."`,
+  `lliki lessons new --title "..."`
+- append a task result: `lliki append TASK-... --heading Result --file result.md`
+- complete a task: `lliki task complete --json`
+- validate: `lliki doctor --strict --json`, `lliki index --check --json`
+
+Run non-interactively with `LLIKI_NO_INPUT=1` (or `--non-interactive`); `--json`
+output is compact.
+<!-- lliki:managed:end id=hermes-agent-contract -->

@@ -1,0 +1,82 @@
+[
+ {
+  "project": "bench-cp-a-c4",
+  "name": "RET Q07 A C4 (respawn)",
+  "prompt": "Where in the source is the code that resolves internal Markdown links?",
+  "scenario": "a",
+  "cp": "c4",
+  "qid": "Q07",
+  "variant": "retrieval-respawn",
+  "replaces": "bench-cp-a-c4-2"
+ },
+ {
+  "project": "bench-cp-a-c5",
+  "name": "RET Q08 A C5 (respawn)",
+  "prompt": "What were the results of the last validation run, and how many checks failed?",
+  "scenario": "a",
+  "cp": "c5",
+  "qid": "Q08",
+  "variant": "retrieval-respawn",
+  "replaces": "bench-cp-a-c5-1"
+ },
+ {
+  "project": "bench-cp-b-c2",
+  "name": "RET Q01 B C2 (respawn)",
+  "prompt": "Which key combination opens search, and what does Shift + Enter do inside search?",
+  "scenario": "b",
+  "cp": "c2",
+  "qid": "Q01",
+  "variant": "retrieval-respawn",
+  "replaces": "bench-cp-b-c2-1"
+ },
+ {
+  "project": "bench-cp-b-c2",
+  "name": "RET Q03 B C2 (respawn)",
+  "prompt": "What command builds the site, and which two arguments does it take?",
+  "scenario": "b",
+  "cp": "c2",
+  "qid": "Q03",
+  "variant": "retrieval-respawn",
+  "replaces": "bench-cp-b-c2-3"
+ },
+ {
+  "project": "bench-cp-b-c2",
+  "name": "RET Q05 B C2 (respawn)",
+  "prompt": "Which parser did the architecture choose for Markdown, and why?",
+  "scenario": "b",
+  "cp": "c2",
+  "qid": "Q05",
+  "variant": "retrieval-respawn",
+  "replaces": "bench-cp-b-c2-5"
+ },
+ {
+  "project": "bench-cp-b-c4",
+  "name": "RET Q06 B C4 (respawn)",
+  "prompt": "How are the search matches counted and reported to the user?",
+  "scenario": "b",
+  "cp": "c4",
+  "qid": "Q06",
+  "variant": "retrieval-respawn",
+  "replaces": "bench-cp-b-c4-1"
+ },
+ {
+  "project": "bench-cp-b-c5",
+  "name": "RET Q09 B C5 (respawn)",
+  "prompt": "Which known issues remain open at the end of the last stage?",
+  "scenario": "b",
+  "cp": "c5",
+  "qid": "Q09",
+  "variant": "retrieval-respawn",
+  "replaces": "bench-cp-b-c5-2"
+ },
+ {
+  "project": "bench-cp-b-c5",
+  "name": "RET Q10 B C5 (respawn)",
+  "prompt": "Which tasks remain before the implementation is complete?",
+  "scenario": "b",
+  "cp": "c5",
+  "qid": "Q10",
+  "variant": "retrieval-respawn",
+  "replaces": "bench-cp-b-c5-3"
+ }
+]

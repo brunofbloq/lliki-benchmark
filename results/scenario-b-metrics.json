@@ -1,0 +1,159 @@
+{
+  "scenario": "B (LLIKI-managed wiki)",
+  "repo": "scenario-b-with-lliki",
+  "final_commit": "58e5b7f",
+  "stages": [
+    {
+      "stage": 1,
+      "harness": "claude-code / claude-sonnet-5-6 / effort medium / tui / bypass-permissions",
+      "session": "bench-scenario-b-4",
+      "commits": [
+        "241c6a4"
+      ],
+      "tool_calls": 31,
+      "tokens": {
+        "input_uncached": 40,
+        "cache_read": 2096224,
+        "cache_write": 118657,
+        "output": 34651
+      },
+      "span_source": "transcript first/last record; completion turn_duration 18:14:44.866Z",
+      "lliki_absolute_path_calls": 12,
+      "span_seconds": 237.0,
+      "output_tokens": 34651
+    },
+    {
+      "stage": 2,
+      "harness": "opencode-v2 / opencode/qwen3.8-flash#low / tui / no effort flag",
+      "session": "bench-scenario-b-5",
+      "commits": [
+        "ec40e7e",
+        "bdad5ba"
+      ],
+      "tool_calls": 123,
+      "tokens": {
+        "input_uncached": 1425,
+        "cache_read": 7470729,
+        "cache_write": 117827,
+        "output": 72946
+      },
+      "cost_reported": 0.178,
+      "span_seconds": 981.5,
+      "span_source": "session_v2 span; completion idle_outcome=succeeded",
+      "output_tokens": 72946
+    },
+    {
+      "stage": 3,
+      "harness": "codex / gpt-6.3-astra / effort medium / tui / bypass-permissions",
+      "session": "bench-scenario-b-6",
+      "commits": [
+        "6de1586",
+        "b070b57",
+        "f5e1152"
+      ],
+      "tool_calls": 16,
+      "tokens": {
+        "input_total_incl_cached": 523633,
+        "input_cached": 486724,
+        "output": 8494,
+        "reasoning": 356
+      },
+      "span_source": "rollout task_started / task_complete",
+      "lliki_absolute_path_calls": 16,
+      "span_seconds": 207.0,
+      "output_tokens": 8494
+    },
+    {
+      "stage": 4,
+      "harness": "claude-code / claude-sonnet-5-6 / effort medium / tui / bypass-permissions",
+      "session": "bench-scenario-b-7",
+      "commits": [
+        "30255bc",
+        "90fe2fa"
+      ],
+      "tool_calls": 46,
+      "tokens": {
+        "input_uncached": 36,
+        "cache_read": 1866229,
+        "cache_write": 119915,
+        "output": 35097
+      },
+      "span_source": "transcript first/last record; completion turn_duration",
+      "lliki_absolute_path_calls": 4,
+      "span_seconds": 245.3,
+      "output_tokens": 35097
+    },
+    {
+      "stage": 5,
+      "harness": "opencode-v2 / opencode/qwen3.8-flash#low / tui / no effort flag",
+      "session": "bench-scenario-b-8",
+      "commits": [
+        "37b03c0",
+        "9918453",
+        "e9b3c45"
+      ],
+      "tool_calls": 133,
+      "tokens": {
+        "input_uncached": 1527,
+        "cache_read": 12170787,
+        "cache_write": 160872,
+        "output": 72829
+      },
+      "cost_reported": 0.261,
+      "span_seconds": 1162.4,
+      "span_source": "session_v2 span (1,162,432 ms)",
+      "lliki_mentions_in_tool_parts": 8,
+      "output_tokens": 72829
+    },
+    {
+      "stage": 6,
+      "harness": "codex / gpt-6.3-astra / effort medium / tui / bypass-permissions",
+      "session": "bench-scenario-b-9",
+      "commits": [
+        "4c01b4e",
+        "58e5b7f"
+      ],
+      "tool_calls": 26,
+      "tokens": {
+        "input_total_incl_cached": 1043763,
+        "input_cached": 995651,
+        "output": 7891,
+        "reasoning": 361
+      },
+      "span_source": "rollout task_started / task_complete",
+      "lliki_absolute_path_calls": 23,
+      "span_seconds": 238.1,
+      "output_tokens": 7891
+    }
+  ],
+  "stage_totals": {
+    "stages": 6,
+    "span_seconds_sum": 3071.3,
+    "output_tokens_sum": 231908,
+    "tool_calls_sum": 375
+  },
+  "handover": {
+    "form": "one file rewritten each stage: wiki/docs/handover.md (version at each stage commit) plus task files wiki/tasks/TASK-*.md",
+    "next_stage_read_observed": "stage 4 only (Claude transcript)"
+  },
+  "lliki": {
+    "cli": "lliki 1.1.0, absolute path <lliki-benchmark>/tools-b/venv/bin/lliki, off PATH",
+    "source_sha": "8de85b0d2a5ce0e02a0468a9183964530dff4a10 (tag Release v1.1.0)",
+    "decisions": "wiki/decisions.md DEC-001..DEC-009",
+    "lessons": "wiki/lessons_learned.md LL-001..LL-007",
+    "tasks": "wiki/tasks/TASK-001..TASK-009",
+    "setup_time": "not recorded (venv built before stage 1; no timing in logs)",
+    "friction": [
+      "stage 1 and 3: lliki task start refused the scratchpad symlink (write path)",
+      "stage 5: scratchpad symlink replaced by a regular file, not restored (deviation)"
+    ],
+    "invocation_counts": "tool_use inputs containing the absolute path: Claude stage 1=12, stage 4=4; Codex stage 3=16, stage 6=23; OpenCode stages 2 and 5 not counted (stage 5 audit: 8 mentions in tool parts)"
+  },
+  "common_fields": {
+    "protocol": "harness/PROTOCOL-AMENDMENT-1.md; harness/PHASE2-LOG.md",
+    "token_fields": "as recorded per harness. Claude/OpenCode: input_uncached, cache_read, cache_write, output. Codex: input_total_incl_cached (cached part given separately), output, reasoning. Token counts are NOT summable across harnesses.",
+    "time_fields": "span_seconds = native first-to-completion time (transcript or rollout). Not wall-clock from spawn; excludes queueing before the first turn.",
+    "tool_call_basis": "Claude: audit_claude.py tool_use count (de-duplicated per message). Codex: exec command count from the rollout audit. OpenCode: tool parts from audit_opencode.py. Counts are not comparable across harnesses.",
+    "cost_fields": "OpenCode reports a cost value; the unit is as reported by OpenCode v2 and is not converted."
+  }
+}

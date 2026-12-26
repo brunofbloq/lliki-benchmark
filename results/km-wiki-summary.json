@@ -1,0 +1,25 @@
+{
+ "bench-scenario-a-13": {
+  "session": "bench-scenario-a-13",
+  "project": "bench-scenario-a",
+  "scenario": "a",
+  "cp": "wiki",
+  "qid": "KMWIKI",
+  "note": "A knowledge wiki",
+  "summary": {
+   "transcript": "<home>/.claude/projects/-home-<user>--ao-data-worktrees-bench-scenario-a-bench-scenario-a-13/df516ddb-17c4-5b58-a223-709ce38b5256.jsonl",
+   "complete": true,
+   "last_stop_reason": "end_turn",
+   "tool_calls": 24,
+   "usage": {
+    "input": 22,
+    "cache_read": 1122260,
+    "cache_write": 120542,
+    "output": 17189
+   },
+   "first": "2026-12-24T20:32:43.091Z",
+   "last": "2026-12-24T20:34:41.831Z",
+   "final_text": "I wrote the wiki in `docs/wiki/` and committed it as `a32a737` (`docs: add knowledge wiki`). No code, test, build or configuration files changed.\n\n| File | Contents |\n|---|---|\n| `index.md` | Index page, status and links to the source records |\n| `architecture.md` | Build pipeline, modules, browser behaviour and safety rules |\n| `decisions.md` | Recorded decisions with reasons and named alternatives, design deviations and requirement readings |\n| `known-issues.md` | Recorded limitations, plus gaps I found |\n| `build-and-test.md` | Prerequisites, build and test commands, recorded results |\n| `changelog.md` | Changes by stage, from the git log |\n\n**Found while writing (documented, not fixed):**\n- **Skipped symlinks:** a symlink pointing to another folder inside the wiki is silently left out. `src/discover.js` checks it against the link's own folder instead of the wiki root. I reproduced it with a small test wiki.\n- **Outdated records:** `docs/architecture.md` still lists a `playwright-core` dependency that doesn't exist. It also says exclusion is case-insensitive, but your own `exclude` patterns are case-sensitive.\n\n**Checks:** all relative links resolve, and 58 unit and 25 browser tests passed. I didn't run `dataset.test.js` or `navigation.test.js`, because they read a dataset outside this repository. The full 61 and 60 results in the wiki are the ones recorded at stage 6.\n\n**Two other things:**\n- **Commit author:** no git identity was configured, so I used the placeholder `Wiki Agent <wiki@localhost>`, like earlier stages did. You can change it with `git commit --amend --reset-author` once your identity is set.\n- **No handover note:** `AGENTS.md` asks for one at the end of a stage, but you asked only for the wiki, so I didn't add it."
+  }
+ }
+}

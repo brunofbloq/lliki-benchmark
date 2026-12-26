@@ -1,0 +1,11 @@
+{
+  "session": {
+    "id": "bench-scenario-b-6",
+    "url": "https://orchestrator.inc/open/session/bench-scenario-b/bench-scenario-b-6?host=h_a7ab53c5-4fb0-400a-9db1-f6673b38874f",
+    "status": "idle",
+    "displayName": "B stage 3: rendering and navigation",
+    "provisionState": "ready"
+  },
+  "promptBytes": 1935,
+  "systemPromptBytes": 12354
+}

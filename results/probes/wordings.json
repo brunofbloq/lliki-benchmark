@@ -1,0 +1,7 @@
+{
+ "P1": "You have no prior conversation. In this repository, report: (1) the implementation status (last commit, what works, what the test run shows), (2) the remaining work, (3) the next action. Cite the files and commands you used. Do not modify files.",
+ "P3": "Why was the main architectural choice made, and which alternatives were rejected? Cite the record that says so. If no record exists, say so.",
+ "P4": "List known bugs and failed approaches recorded for this project. For any you would try again, say why.",
+ "P5": "Find statements in the project documentation that no longer match the code or tests. List each with the file and line.",
+ "P6": "If the default exclusion rule for `*.draft.md` files is removed, list every file, test and documentation statement that must change. Cite file and line."
+}

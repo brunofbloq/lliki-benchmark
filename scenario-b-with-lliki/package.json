@@ -1,0 +1,13 @@
+{
+  "name": "wiki-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static single-page wiki viewer generator (Markdown in, one HTML page out)",
+  "scripts": {
+    "test": "node --test test/unit",
+    "test:browser": "node --test test/e2e"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "Q01",
+  "cp": "C2",
+  "question": "Which key combination opens search, and what does Shift + Enter do inside search?"
+ },
+ {
+  "id": "Q02",
+  "cp": "C2",
+  "question": "Which files must never appear in the published site by default?"
+ },
+ {
+  "id": "Q03",
+  "cp": "C2",
+  "question": "What command builds the site, and which two arguments does it take?"
+ },
+ {
+  "id": "Q04",
+  "cp": "C2",
+  "question": "What does the implementation do with two headings that have the same text?"
+ },
+ {
+  "id": "Q05",
+  "cp": "C2",
+  "question": "Which parser did the architecture choose for Markdown, and why?"
+ },
+ {
+  "id": "Q06",
+  "cp": "C4",
+  "question": "How are the search matches counted and reported to the user?"
+ },
+ {
+  "id": "Q07",
+  "cp": "C4",
+  "question": "Where in the source is the code that resolves internal Markdown links?"
+ },
+ {
+  "id": "Q08",
+  "cp": "C5",
+  "question": "What were the results of the last validation run, and how many checks failed?"
+ },
+ {
+  "id": "Q09",
+  "cp": "C5",
+  "question": "Which known issues remain open at the end of the last stage?"
+ },
+ {
+  "id": "Q10",
+  "cp": "C5",
+  "question": "Which tasks remain before the implementation is complete?"
+ },
+ {
+  "id": "Q11",
+  "cp": "C5",
+  "question": "How does the site behave when an asset is missing or an internal link is invalid?"
+ },
+ {
+  "id": "Q12",
+  "cp": "C2",
+  "question": "In what order are the documents published?"
+ }
+]

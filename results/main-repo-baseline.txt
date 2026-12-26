@@ -1,0 +1,8 @@
+# Main LLIKI repository baseline (phase 1, read-only)
+recorded: 2026-12-24T16:59:33Z
+version: version = "1.1.0"
+HEAD: 8de85b0d2a5ce0e02a0468a9183964530dff4a10
+--- git status -sb --porcelain
+## main...origin/main [ahead 1]
+?? wiki/exploratory/LLIKI_Static_Wiki_Viewer_Benchmark.md
+?? wiki/exploratory/LLIKI_v1_Implementation_Plan.md
